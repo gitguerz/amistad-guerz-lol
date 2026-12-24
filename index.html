@@ -20,12 +20,29 @@
   <!-- Opens the connection to Google Fonts early so fonts load faster -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Same, for the server that sends the font files -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Inter:wght@400;600;700&display=swap">
   <!-- Loads two fonts: Fraunces for headings, Inter for body text -->
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <!-- Loads all the site's styles from one shared file -->
+  <!-- The block below is business info written for Google, not for people: it helps the bakery show up in Maps and search once this is its real site. Values come from its Google listing. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "name": "La Amistad Bakery",
+    "telephone": "+1-845-569-7116",
+    "address": { "@type": "PostalAddress", "streetAddress": "74 Mill St", "addressLocality": "Newburgh", "addressRegion": "NY", "postalCode": "12550", "addressCountry": "US" },
+    "geo": { "@type": "GeoCoordinates", "latitude": 41.4974057, "longitude": -74.0200886 },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "07:00", "closes": "21:00" }
+    ],
+    "servesCuisine": "Mexican",
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": 4.2, "reviewCount": 284 }
+  }
+  </script>
+  <!-- End of the business info for Google -->
 </head>
-<body>
+<body class="amistad">
   <!-- Body holds everything people see -->
 
   <a class="skip-link" href="#main">Skip to content</a>
@@ -223,8 +240,13 @@
             <!-- Where the quote came from -->
           </figure>
         </div>
-        <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=La+Amistad+Bakery+74+Mill+St+Newburgh+NY">Read all reviews on Google</a>
-        <!-- Link to the full list of reviews -->
+        <div class="link-row">
+          <!-- Two review links side by side -->
+          <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=La+Amistad+Bakery+74+Mill+St+Newburgh+NY">Read all reviews on Google</a>
+          <!-- Link to the full list of reviews -->
+          <a class="text-link" href="https://search.google.com/local/writereview?placeid=ChIJTyL9aAUy3YkResQKMk8noak">Leave a review</a>
+          <!-- Opens Google's write-a-review box for the bakery -->
+        </div>
       </div>
     </section>
 
@@ -239,6 +261,8 @@
           <h2 id="visit-title">Come hungry.</h2>
           <!-- Section heading -->
           <address>74 Mill St<br>Newburgh, NY 12550</address>
+          <!-- Street address -->
+          <p>A few blocks from Broadway, easy to reach from New Windsor and the waterfront.</p>
           <!-- Street address -->
           <p><a class="phone" href="tel:+18455697116">845-569-7116</a></p>
           <!-- Phone number that starts a call -->
@@ -270,6 +294,14 @@
       </div>
     </section>
   </main>
+
+  <nav class="action-bar" aria-label="Quick actions">
+    <!-- Bar pinned to the bottom of phone screens -->
+    <a class="action-main" href="tel:+18455697116">Call the bakery</a>
+    <!-- Starts a phone call -->
+    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=74+Mill+St+Newburgh+NY+12550">Directions</a>
+    <!-- Opens directions in Maps -->
+  </nav>
 
   <footer class="site-footer wrap">
     <!-- Small print at the bottom -->

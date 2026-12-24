@@ -161,3 +161,52 @@ h3 { font-family: var(--body); font-weight: 700; letter-spacing: 0; } /* card he
 /* ===== La Amistad heading weight ===== */
 h1, h2 { font-weight: 700; } /* Fraunces comes in weights, so headings use its bold */
 .logo { font-weight: 700; } /* bold name in the header */
+
+/* ===== La Amistad's own look: hand-painted talavera tile ===== */
+.amistad { --cobalt: #1E3F8F; --cobalt-deep: #142B63; --yolk: #E8A317; --glaze: #FBF8F1; --chile: #B8352B; --tile: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2764%27%20height%3D%2764%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20fill%3D%27%23FBF8F1%27/%3E%3Cg%20fill%3D%27%231E3F8F%27%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2714%27%20r%3D%279%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2750%27%20r%3D%279%27/%3E%3Ccircle%20cx%3D%2714%27%20cy%3D%2732%27%20r%3D%279%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2732%27%20r%3D%279%27/%3E%3Cpath%20d%3D%27M0%200h10a10%2010%200%200%201-10%2010zM64%200v10a10%2010%200%200%201-10-10zM0%2064v-10a10%2010%200%200%201%2010%2010zM64%2064h-10a10%2010%200%200%201%2010-10z%27/%3E%3C/g%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%277%27%20fill%3D%27%23E8A317%27/%3E%3Cg%20fill%3D%27%23FBF8F1%27%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2714%27%20r%3D%273.5%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2750%27%20r%3D%273.5%27/%3E%3Ccircle%20cx%3D%2714%27%20cy%3D%2732%27%20r%3D%273.5%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2732%27%20r%3D%273.5%27/%3E%3C/g%3E%3C/svg%3E"); --painted: 'Alegreya', Georgia, serif; background: var(--glaze); } /* cobalt and white glaze with a yolk-yellow center, like a talavera tile */
+.amistad h1, .amistad h2, .amistad .logo { font-family: var(--painted); font-weight: 800; letter-spacing: 0; } /* calligraphic serif, like lettering painted on pottery */
+.amistad .hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); } /* big headline */
+.amistad h2 { color: var(--cobalt-deep); } /* cobalt headings */
+.amistad .visit h2 { color: #fff; } /* white on the dark visit band */
+.amistad .hero-shade { background: linear-gradient(90deg, rgba(20, 43, 99, 0.9) 0%, rgba(20, 43, 99, 0.55) 45%, rgba(20, 43, 99, 0.05) 75%), linear-gradient(0deg, rgba(20, 43, 99, 0.95) 0%, rgba(20, 43, 99, 0) 55%); } /* deep cobalt shade */
+.amistad .site-header, .amistad .visit { background-color: var(--cobalt-deep); } /* cobalt header and visit band */
+.amistad .flag-stripe { height: 32px; background: var(--tile); background-size: 32px 32px; border-bottom: 3px solid var(--yolk); } /* a row of little talavera tiles with a yellow edge */
+.amistad .eyebrow, .amistad .fact-label { text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--chile); } /* plain chile-red labels */
+.amistad .eyebrow-light { color: var(--yolk); } /* yellow labels on dark */
+.amistad .logo span { color: var(--yolk); } /* yellow line under the name */
+
+/* The menu sits on a white tile panel framed by a talavera border */
+.amistad .prices { background-color: var(--cobalt); background-image: var(--tile); background-size: 64px 64px; } /* the whole band is tiled wall */
+.amistad .prices-text { background: var(--glaze); color: var(--cobalt-deep); border-radius: 4px; padding: 44px 40px; box-shadow: 0 0 0 8px var(--cobalt), 0 0 0 11px var(--yolk), 0 24px 48px rgba(20, 43, 99, 0.35); } /* a plain glazed panel set into the tile, with a cobalt and yellow frame */
+.amistad .prices h2 { color: var(--cobalt-deep); } /* cobalt heading on the panel */
+.amistad .prices .eyebrow-light { color: var(--chile); } /* red label on the panel */
+.amistad .price-list li { border-bottom: 2px dotted rgba(30, 63, 143, 0.35); } /* dotted painted rules */
+.amistad .price-list .name { font-family: var(--painted); font-weight: 800; font-size: 1.35rem; color: var(--cobalt); } /* item names in the painted serif */
+.amistad .price-list li:nth-child(n+3):nth-child(-n+5) .name::after { content: " · weekends"; font-family: var(--body); font-weight: 600; font-size: 0.8rem; color: var(--chile); } /* marks the weekend-kitchen items: tamales, huaraches and tacos */
+.amistad .svc-desc, .amistad .prices .price-note { color: #3E4766; } /* readable blue-grey text on white */
+.amistad .cut-img { border-radius: 4px; box-shadow: 0 0 0 8px var(--glaze), 0 0 0 11px var(--cobalt), 0 24px 48px rgba(20, 43, 99, 0.35); } /* photo framed like a tile */
+
+/* Glazed panels, cobalt buttons */
+.amistad .service-card, .amistad .fact, .amistad .steps li, .amistad .review { border: 0; box-shadow: none; border-radius: 6px; } /* plain panels */
+.amistad .service-card { background: #fff; border-top: 6px solid var(--cobalt); } /* cobalt edge */
+.amistad .service-card:hover { transform: none; } /* no hover lift */
+.amistad .btn-primary { background: var(--cobalt); box-shadow: none; } /* cobalt button */
+.amistad .btn-primary:hover { background: var(--cobalt-deep); } /* darker on hover */
+.amistad .hero .btn-primary, .amistad .site-header .btn-primary, .amistad .visit .btn-primary { background: var(--yolk); color: var(--cobalt-deep); } /* yellow buttons on dark */
+.amistad .steps li::before { background: var(--chile); } /* red number disc */
+.amistad .review::before { color: var(--yolk); } /* yellow stars */
+.amistad .text-link { color: var(--cobalt); } /* cobalt links */
+.amistad .phone { color: var(--yolk); } /* yellow phone number on dark */
+.amistad .link-row { display: flex; flex-wrap: wrap; column-gap: 28px; margin-top: 28px; } /* review links side by side */
+.amistad .link-row .text-link { margin-top: 0; } /* the row holds the space above */
+
+/* ===== Phone action bar ===== */
+.action-bar { display: none; } /* hidden on bigger screens */
+@media (max-width: 640px) {
+  .amistad .action-bar { display: grid; grid-template-columns: 1.4fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; } /* two buttons pinned to the bottom */
+  .amistad .action-bar a { padding: 16px 6px; text-align: center; font-weight: 700; text-decoration: none; color: #fff; background: var(--cobalt-deep); } /* cobalt Directions */
+  .amistad .action-bar .action-main { background: var(--yolk); color: var(--cobalt-deep); } /* yellow Call button */
+  .amistad { padding-bottom: 60px; } /* room so the bar never covers the footer */
+  .amistad .hero .btn-row { display: none; } /* the bottom bar already has these */
+  .amistad .prices-text { padding: 32px 22px; } /* tighter panel on phones */
+}
