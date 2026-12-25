@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">                                                       <!-- text encoding -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">         <!-- fit phones, zoom stays allowed -->
+  <title>La Amistad: panadería mexicana en Newburgh, NY (concepto de Guerz)</title>                                                     <!-- tab title and search headline -->
+  <meta name="description" content="Pan dulce, semitas y tamales en 74 Mill St, Newburgh, NY. Panadería y tienda La Amistad, abierta todos los días de 7 AM a 9 PM. Concepto de Guerz.">                                 <!-- search snippet -->
+  <meta name="robots" content="noindex">                                       <!-- a concept: keep it out of search until the owner says yes -->
+  <link rel="canonical" href="https://amistad.guerz.lol/es/">                                       <!-- the one true address of this page -->
+  <link rel="alternate" hreflang="en" href="https://amistad.guerz.lol/">       <!-- the English page -->
+  <link rel="alternate" hreflang="es" href="https://amistad.guerz.lol/es/">    <!-- the Spanish page -->
+  <link rel="alternate" hreflang="x-default" href="https://amistad.guerz.lol/"> <!-- everyone else -->
+  <meta property="og:type" content="website">                                  <!-- link previews: what this is -->
+  <meta property="og:title" content="La Amistad: panadería mexicana en Newburgh, NY (concepto de Guerz)">                               <!-- link previews: headline -->
+  <meta property="og:description" content="Pan dulce, semitas y tamales en 74 Mill St, Newburgh, NY. Panadería y tienda La Amistad, abierta todos los días de 7 AM a 9 PM. Concepto de Guerz.">                          <!-- link previews: blurb -->
+  <meta property="og:url" content="https://amistad.guerz.lol/es/">                                  <!-- link previews: address -->
+  <meta property="og:locale" content="es_US">                           <!-- link previews: language -->
+  <meta property="og:image" content="https://amistad.guerz.lol/images/og.jpg"> <!-- link previews: picture -->
+  <meta property="og:image:alt" content="A wall of hand-painted blue, yellow and green talavera tiles"> <!-- and its description -->
+  <meta name="twitter:card" content="summary_large_image">                     <!-- big picture on X -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">                  <!-- warm up the font server -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>         <!-- and its file server -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asap:wght@400;600;700&family=Sansita+Swashed:wght@600;800&display=swap"> <!-- brushed Sansita Swashed for headings, Asap to read -->
+  <link rel="stylesheet" href="../styles.css?v=20261225a">                <!-- all the styles, date-stamped -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "@id": "https://amistad.guerz.lol/#bakery",
+    "name": "La Amistad Bakery",
+    "alternateName": "Panadería La Amistad",
+    "description": "Panadería y tienda mexicana en Newburgh, NY: pan dulce, semitas, tres leches, tamales y cocina de fin de semana.",
+    "url": "https://amistad.guerz.lol/es/",
+    "image": "https://amistad.guerz.lol/images/og.jpg",
+    "telephone": "+1-845-569-7116",
+    "servesCuisine": "Mexican",
+    "address": { "@type": "PostalAddress", "streetAddress": "74 Mill St", "addressLocality": "Newburgh", "addressRegion": "NY", "postalCode": "12550", "addressCountry": "US" },
+    "geo": { "@type": "GeoCoordinates", "latitude": 41.4974057, "longitude": -74.0200886 },
+    "hasMap": "https://www.google.com/maps?cid=12223094084755702906",
+    "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "07:00", "closes": "21:00" }
+  }
+  </script> <!-- facts for Google Search and Maps -->
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>                                     <!-- keyboard shortcut past the header -->
+  <aside class="concept" aria-label="Sobre este concepto"><p>Página de concepto de <a href="https://guerz.lol/websites.html" hreflang="en">Guerz</a>. No es el sitio oficial de La Amistad.</p></aside>         <!-- honest banner, in its own landmark -->
+
+  <header class="top">
+    <a class="brand" href="#main">La Amistad</a>                                <!-- name -->
+    <nav class="nav" aria-label="Principal">                                 <!-- page sections -->
+      <a href="#pan">Pan dulce</a>
+      <a href="#cocina">Cocina de fin de semana</a>
+      <a href="#placita">La Placita</a>
+      <a href="#visit">Horario y dirección</a>
+    </nav>
+    <a class="lang" href="../" lang="en" hreflang="en">English</a>                                                                  <!-- the other language, a real page -->
+    <a class="btn btn-call" href="tel:+18455697116">Llama al 845-569-7116</a>                <!-- phone -->
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- HERO: paint the wall. The data- attributes are the messages the script shows. -->
+    <section class="hero" aria-labelledby="hero-title" data-start="Pinta el azulejo. Toda la pared te sigue." data-again="Qué bonito. Sigue, o cambia de color." data-keys="Las flechas mueven el pincel. La barra espaciadora lo baja o lo levanta." data-down="Pincel abajo. Muévelo con las flechas y presiona espacio para levantarlo." data-up="Pincel arriba. Tu trazo ya está en la pared." data-auto="Aquí va otro diseño. Pinta encima si quieres." data-wiped="Azulejo limpio. Pinta el tuyo." data-starting="Encendiendo la cámara…" data-pinch="Junta el pulgar y el índice para bajar el pincel." data-nocam="La cámara no está disponible. Puedes pintar con el ratón, el dedo o el teclado." data-camon="Pintar en el aire" data-camoff="Apagar la cámara" data-open="Abierto ahora" data-closed="Cerrado ahora">
+      <canvas id="wall" aria-hidden="true"></canvas>                            <!-- the wall, decoration -->
+      <div class="panel">
+        <h1 id="hero-title">Pan dulce en la Placita La Amistad</h1>                                         <!-- what and where -->
+        <p class="lede">Panadería y tienda mexicana en Mill y South William. La familia Martinez lleva 28 años sirviendo a Newburgh.</p>                                            <!-- who -->
+      </div>
+      <div class="easel">
+        <p class="hint" id="hint" role="status">Pinta el azulejo. Toda la pared te sigue.</p>                    <!-- what to do; screen readers hear it change -->
+        <canvas id="tile" tabindex="0" role="application" aria-label="Azulejo para pintar. Lo que pintes se repite en toda la pared. Las flechas mueven el pincel y la barra espaciadora lo baja o lo levanta."></canvas> <!-- the tile you paint: mouse, touch or keyboard -->
+        <fieldset class="glazes">                                              <!-- colors, plain radio buttons underneath -->
+          <legend class="sr-only">Color del esmalte</legend>
+          <label><input type="radio" name="glaze" value="cobalt" checked><span class="dot"></span>Cobalto</label>
+          <label><input type="radio" name="glaze" value="yolk"><span class="dot"></span>Yema</label>
+          <label><input type="radio" name="glaze" value="green"><span class="dot"></span>Verde</label>
+          <label><input type="radio" name="glaze" value="brick"><span class="dot"></span>Ladrillo</label>
+          <label><input type="radio" name="glaze" value="white"><span class="dot"></span>Blanco</label>
+        </fieldset>
+        <div class="tools">
+          <button type="button" class="btn btn-main" id="auto">Píntame uno</button>  <!-- paints a ready-made tile -->
+          <button type="button" class="btn" id="cam-btn">Pintar en el aire</button>     <!-- camera -->
+          <button type="button" class="btn" id="wipe">Limpiar</button>           <!-- start over -->
+        </div>
+        <p class="privacy">La cámara es opcional y no sale de tu dispositivo. No se graba nada.</p>                                      <!-- privacy promise -->
+      </div>
+    </section>
+
+    <!-- THE CASE -->
+    <section class="pan" id="pan" aria-labelledby="pan-title">
+      <figure class="tray">
+        <img src="../images/pan-dulce.webp" width="1200" height="520" alt="Una charola de pan dulce: cuernos, conchas rosas y blancas, orejas y cochinitos"> <!-- stand-in -->
+        <figcaption>Foto de muestra hasta fotografiar la vitrina real.</figcaption>
+      </figure>
+      <div class="pan-copy">
+        <h2 id="pan-title">Lo que hay en la vitrina</h2>
+        <dl class="case">                                                      <!-- item, then a line about it -->
+          <div><dt>Pan dulce</dt><dd>Conchas y panes dulces, recién hechos.</dd></div>
+          <div><dt>Semitas</dt><dd>Calientitas y con el dulce justo.</dd></div>
+          <div><dt>Tres leches y chocoflan</dt><dd>Pasteles enteros, listos para llevar.</dd></div>
+          <div><dt>Chicharrón y queso</dt><dd>Para los frijoles de esta noche.</dd></div>
+          <div><dt>La tienda</dt><dd>Abarrotes mexicanos y figuras de la Virgen de Guadalupe.</dd></div>
+        </dl>
+        <p>Para precios y los panes de hoy, llama al <a href="tel:+18455697116">845-569-7116</a>.</p>
+      </div>
+    </section>
+
+    <canvas class="frieze strip" data-cell="72" aria-hidden="true"></canvas>    <!-- a border made of your tile -->
+
+    <!-- WEEKEND KITCHEN -->
+    <section class="cocina" id="cocina" aria-labelledby="cocina-title">
+      <div>
+        <h2 id="cocina-title">Sábado y domingo, se prende la cocina</h2>
+        <ul class="dishes" lang="es">                                          <!-- dish names are Spanish in both languages -->
+          <li>Huaraches</li><li>Tacos de buche</li><li>Cueritos</li><li>Carne enchilada</li><li>Tamales</li>
+        </ul>
+        <blockquote lang="en"><p>“They only make food Saturday-Sunday, but so worth the wait!”</p><footer>The Missy Show, Google</footer></blockquote> <!-- exact words -->
+      </div>
+      <figure class="plate">
+        <img src="../images/tacos.webp" width="900" height="750" loading="lazy" alt="Tres tacos con cebolla, cilantro y limón, junto a salsa verde y salsa roja"> <!-- stand-in -->
+        <figcaption>Foto de muestra.</figcaption>
+      </figure>
+    </section>
+
+    <!-- THE PLACITA: a ceramic street nameplate, framed in your tile -->
+    <section class="placita" id="placita" aria-labelledby="placita-title">
+      <div class="plaque">
+        <canvas class="frieze" data-cell="64" data-frame aria-hidden="true"></canvas> <!-- the painted frame -->
+        <p class="plaque-name" lang="es">Placita<br>La Amistad</p>              <!-- the corner's name -->
+        <p class="plaque-street">Mill St y South William St</p>                                 <!-- which corner -->
+      </div>
+      <div class="placita-copy">
+        <h2 id="placita-title">La esquina ya tiene nombre</h2>
+        <p>El 21 de noviembre de 2026, la esquina de Mill Street y South William Street recibió el nombre de Placita La Amistad, por la familia Martinez y los 28 años de la panadería en Newburgh.</p>
+        <p>Las clases de folklore y los festivales son en <a href="https://laplacitany.org/">La Placita La Amistad</a>, 278 S William St.</p>
+        <p class="aside">El marco es el azulejo de arriba. Píntalo de nuevo y el letrero también cambia.</p>
+      </div>
+    </section>
+
+    <!-- REVIEWS: exact words -->
+    <section class="voices" aria-labelledby="voices-title">
+      <h2 id="voices-title">Lo que dicen los clientes</h2>
+      <p class="rate">4.2 estrellas en 284 reseñas de Google. 170 le dan cinco.</p>
+      <p class="qnote">Las reseñas están en inglés, tal como se escribieron.</p>
+      <div class="quotes" lang="en">
+        <blockquote class="big"><p>“So good to have a Mexican bakery around the corner and enjoy its goodies.”</p><footer>Bruno G.</footer></blockquote>
+        <blockquote><p>“Cheese and Sweet bread are top tier!”</p><footer>James M.</footer></blockquote>
+        <blockquote><p>“The bakery section has so many pastries to choose from. The tacos and tamales are superb!”</p><footer>Marcia M.</footer></blockquote>
+      </div>
+      <p class="review-links"><a href="https://www.google.com/maps?cid=12223094084755702906">Léelas todas en Google</a> <a href="https://search.google.com/local/writereview?placeid=ChIJTyL9aAUy3YkResQKMk8noak">Deja tu reseña</a></p>
+    </section>
+
+    <!-- VISIT -->
+    <section class="visit" id="visit" aria-labelledby="visit-title">
+      <div class="visit-copy">
+        <h2 id="visit-title">Ven a visitarnos</h2>
+        <p class="hours">Abierto todos los días,<br>de 7 AM a 9 PM</p>
+        <p class="open-badge" id="open-badge">Abierto todos los días</p>                     <!-- the script says open or closed -->
+        <address>74 Mill St<br>Newburgh, NY 12550</address>
+        <p class="visit-actions">
+          <a class="btn btn-main" href="https://www.google.com/maps/dir/?api=1&amp;destination=La+Amistad+Bakery,+74+Mill+St,+Newburgh,+NY+12550">Cómo llegar</a>
+          <a class="btn" href="tel:+18455697116">Llama al 845-569-7116</a>
+        </p>
+      </div>
+      <iframe class="map" title="Mapa a la panadería La Amistad" loading="lazy" src="https://www.google.com/maps?q=La+Amistad+Bakery,+74+Mill+St,+Newburgh,+NY&amp;hl=es&amp;output=embed"></iframe> <!-- map -->
+    </section>
+  </main>
+
+  <footer class="foot">
+    <nav class="foot-nav" aria-label="Pie de página">                              <!-- the same links, for phones and zoomed-in screens -->
+      <a href="#pan">Pan dulce</a>
+      <a href="#cocina">Cocina de fin de semana</a>
+      <a href="#placita">La Placita</a>
+      <a href="#visit">Horario y dirección</a>
+    </nav>
+    <p>La Amistad Bakery, 74 Mill St, Newburgh, NY 12550. Horario y reseñas de Google, consultados el 25 de diciembre de 2026.</p>
+    <p>Concepto de <a href="https://guerz.lol/websites.html" hreflang="en">Guerz</a>, diciembre de 2026.</p>
+  </footer>
+
+  <video id="cam" playsinline muted hidden></video>                             <!-- camera feed, never shown -->
+  <script src="../js/tile.js?v=20261225a"></script>                        <!-- the tile, the wall, the open badge -->
+</body>
+</html>
