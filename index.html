@@ -6,7 +6,7 @@
   <title>La Amistad Bakery: Mexican Panadería &amp; Market in Newburgh, NY (Concept by Guerz)</title>
   <meta name="description" content="Pan dulce, semitas, tres leches cakes, Mexican market shelves, and a Sat–Sun weekend kitchen at 74 Mill St in Newburgh, NY. Open every day 7 AM to 9 PM.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#071026">
+  <meta name="theme-color" content="#f7efe2">
   <link rel="canonical" href="https://amistad.guerz.lol/">                                       <!-- the one true address of this page -->
   <link rel="alternate" hreflang="en" href="https://amistad.guerz.lol/">       <!-- the English page -->
   <link rel="alternate" hreflang="es" href="https://amistad.guerz.lol/es/">    <!-- the Spanish page -->
@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=melodrama@500,600,700&amp;f[]=satoshi@400,500,700&amp;display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261227b">
+  <link rel="stylesheet" href="styles.css?v=20261227c">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -59,22 +59,22 @@
       <div class="top-inner">
         <a class="brand" href="#main">
           <span class="brand-arch" aria-hidden="true">LA</span>
-          <span class="brand-word">La Amistad<small>Placita La Amistad · 28 Years</small></span>
+          <span class="brand-word">La Amistad<small>74 Mill St · Est. 1998</small></span>
         </a>
 
         <span id="status-pill" class="status-pill" data-state="open" aria-live="polite">
           <span class="status-dot" aria-hidden="true"></span>
-          <span id="status-text">Open every day</span>
+          <span id="status-text">Open daily</span>
         </span>
 
         <nav class="nav" aria-label="Main">
           <a href="#pan">La Vitrina</a>
+          <a href="#taller">Tile Studio</a>
           <a href="#cocina">Weekend Kitchen</a>
-          <a href="#placita">The Placita</a>
           <a href="#visit">Visit</a>
         </nav>
 
-        <a class="lang-link" href="es/" lang="es" hreflang="es">Español</a>
+        <a class="lang-link" href="es/" lang="es" hreflang="es" aria-label="Ver en Español"><span class="lang-full">Español</span><span class="lang-short" aria-hidden="true">ES</span></a>
         <button class="chrome-btn motion-desktop" type="button" data-motion-toggle aria-pressed="false">Pause motion</button>
         <a class="btn btn-main btn-header-call" href="tel:+18455697116">Call 845-569-7116</a>
         <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
@@ -83,9 +83,10 @@
       <div id="mobile-drawer" class="drawer" hidden>
         <nav class="drawer-nav" aria-label="Mobile navigation">
           <a href="#pan">La Vitrina</a>
+          <a href="#taller">Talavera Tile Studio &amp; Placita</a>
           <a href="#cocina">Weekend Kitchen</a>
-          <a href="#placita">The Placita</a>
           <a href="#visit">Hours &amp; Map</a>
+          <a href="es/" lang="es" hreflang="es">Ver en Español</a>
         </nav>
         <div class="drawer-actions">
           <a class="btn btn-main" href="tel:+18455697116">Call 845-569-7116</a>
@@ -95,33 +96,87 @@
     </header>
 
     <main id="main" tabindex="-1">
-      <section class="hero" data-scene="hero" aria-labelledby="hero-title" data-start="Paint the Talavera tile. The glazed wall and 3D splatter follow." data-again="Beautiful glaze. Keep painting or switch pigments." data-keys="Arrow keys move the brush. Space puts it down or lifts it." data-down="Brush down. Move with arrow keys, press Space to lift." data-up="Brush up. Your ceramic glaze is on the wall." data-auto="Fresh Talavera pattern ready. Paint over it anytime." data-wiped="Clean porcelain tile. Paint your own." data-open="Open now" data-closed="Closed now">
-        <canvas id="wall" aria-hidden="true"></canvas>
-
-        <div class="hero-stage">
-          <div class="masthead-bar">
-            <span>Placita La Amistad · Mill St &amp; South William</span>
-            <span>Newburgh, NY · Est. 1998 · Free Parking Lot</span>
+      <section class="cover" data-scene="hero" aria-labelledby="hero-title">
+        <div class="wrap">
+          <div class="cover-meta">
+            <span>Placita La Amistad · 74 Mill St, Newburgh</span>
+            <span>Open Daily 7 AM – 9 PM · Free Parking</span>
           </div>
 
-          <h1 id="hero-title" class="masthead-title">La <em>Amistad</em></h1>
+          <div class="cover-grid">
+            <div class="cover-type">
+              <h1 id="hero-title"><span class="script-line">Panadería &amp; Market</span>La Amistad</h1>
+              <p class="cover-lede">Twenty-eight years of warm morning conchas, semitas, custom tres leches cakes, Mexican market staples, and a Saturday&ndash;Sunday kitchen at Mill and South William.</p>
+              <div class="cover-actions">
+                <a class="btn btn-main" href="tel:+18455697116">Call 845-569-7116</a>
+                <a class="btn btn-rosa" href="https://www.google.com/maps/dir/?api=1&amp;destination=La+Amistad+Bakery,+74+Mill+St,+Newburgh,+NY+12550">Directions &nearr;</a>
+                <a class="btn" href="#taller">Paint a Tile &darr;</a>
+              </div>
+              <div class="cover-footnote">
+                <span><strong>4.2★</strong> (284 Google Reviews)</span>
+                <span><strong>Free</strong> Parking Lot</span>
+                <span><strong>Sat–Sun</strong> Kitchen</span>
+                <span><strong>@laamistadbakery845</strong></span>
+              </div>
+            </div>
 
-          <div class="plinth">
-            <figure class="arch-portal">
-              <span class="arch-pill">Baked Fresh · 7 AM – 9 PM</span>
+            <figure class="cover-arch">
               <img src="images/pan-dulce.webp" width="1200" height="520" alt="A tray of pan dulce: cuernos, pink and white conchas, orejas and pig-shaped cookies">
               <figcaption>
-                <span>74 Mill St Case</span>
+                <span>Baked fresh every morning</span>
                 <span>Stand-in photo</span>
               </figcaption>
             </figure>
+          </div>
+        </div>
+      </section>
 
-            <div class="easel">
+      <section class="manifesto" aria-label="28 years in Newburgh">
+        <div class="manifesto-inner" data-reveal>
+          <span class="manifesto-yr">28</span>
+          <p>Years on the corner of Mill &amp; South William — officially honored as Placita La Amistad on November 21, 2026.</p>
+        </div>
+      </section>
+
+      <section class="vitrina" id="pan" data-scene="pan" aria-labelledby="pan-title">
+        <div class="wrap">
+          <div class="vitrina-head" data-reveal>
+            <div>
+              <p class="eyebrow">Daily Bakery &amp; Market</p>
+              <h2 id="pan-title" class="display-h2">La Vitrina</h2>
+            </div>
+            <p>Baked fresh daily 7 AM to 9 PM. Call <a href="tel:+18455697116">845-569-7116</a> for custom birthday, wedding, or tres leches sheet cakes.</p>
+          </div>
+
+          <dl class="ledger" data-stagger-group>
+            <div class="ledger-row" data-reveal><span class="ledger-idx">01</span><dt>Pan dulce</dt><dd>Conchas, cuernos, orejas, and traditional Mexican sweet breads baked fresh every single morning.</dd></div>
+            <div class="ledger-row" data-reveal><span class="ledger-idx">02</span><dt>Semitas</dt><dd>Warm, lightly sweet regional loaves beloved by Mill Street morning regulars.</dd></div>
+            <div class="ledger-row" data-reveal><span class="ledger-idx">03</span><dt>Tres leches &amp; cakes</dt><dd>Whole tres leches, chocoflan, birthday, wedding, and custom sheet cakes ready to order.</dd></div>
+            <div class="ledger-row" data-reveal><span class="ledger-idx">04</span><dt>Chicharrón &amp; cheese</dt><dd>Fresh Mexican cheeses and crisp chicharrón stocked daily for your kitchen at home.</dd></div>
+            <div class="ledger-row" data-reveal><span class="ledger-idx">05</span><dt>Market shelves</dt><dd>Authentic Mexican groceries, dried chiles, spices, chorizos, and statues of Our Lady of Guadalupe.</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="taller" id="taller" data-scene="placita" aria-labelledby="taller-title" data-start="Paint the Talavera tile. Your glaze frames the Placita street sign live." data-again="Beautiful glaze. Keep painting or switch pigments." data-keys="Arrow keys move the brush. Space puts it down or lifts it." data-down="Brush down. Move with arrow keys, press Space to lift." data-up="Brush up. Your ceramic glaze is on the plaque." data-auto="Fresh Talavera pattern ready. Paint over it anytime." data-wiped="Clean porcelain tile. Paint your own." data-open="Open now" data-closed="Closed now">
+        <canvas id="wall" aria-hidden="true"></canvas>
+
+        <div class="taller-inner">
+          <div class="taller-head" data-reveal>
+            <div>
+              <p class="eyebrow eyebrow-light">Interactive Ceramic Exhibition · Placita La Amistad</p>
+              <h2 id="taller-title" class="display-h2">Paint the Corner</h2>
+            </div>
+            <p>Every brushstroke repeats in 8-way Puebla Talavera symmetry, gently glazing the kiln wall and framing Newburgh&rsquo;s real street plaque beside it.</p>
+          </div>
+
+          <div class="taller-grid">
+            <div class="easel" data-reveal>
               <div class="easel-top">
                 <span class="easel-tag">Talavera Tile Pedestal</span>
                 <span class="easel-sym">8-Way Symmetry</span>
               </div>
-              <p class="hint" id="hint" role="status">Paint the Talavera tile. The glazed wall and 3D splatter follow.</p>
+              <p class="hint" id="hint" role="status">Paint the Talavera tile. Your glaze frames the Placita street sign live.</p>
               <canvas id="tile" tabindex="0" role="application" aria-label="Tile painter. Whatever you paint repeats calmly across the glazed wall and street plaque. Arrow keys move the brush, Space puts it down or lifts it."></canvas>
               <fieldset class="glazes">
                 <legend class="sr-only">Glaze color</legend>
@@ -138,44 +193,17 @@
               </div>
             </div>
 
-            <div class="dispatch-card">
-              <p class="dispatch-kicker">Martinez Family Panadería &amp; Market</p>
-              <p class="lede">Twenty-eight years of fresh pan dulce, warm semitas, custom tres leches cakes, Mexican market staples, and a Saturday&ndash;Sunday weekend kitchen at Mill and South William.</p>
-              <div class="dispatch-stats">
-                <div><strong>4.2★</strong><span>284 Google Reviews</span></div>
-                <div><strong>7–9</strong><span>Open Every Day</span></div>
+            <div class="placita-col" data-reveal>
+              <div class="plaque">
+                <canvas class="frieze" data-cell="64" data-frame aria-hidden="true"></canvas>
+                <p class="plaque-name" lang="es">Placita<br>La Amistad</p>
+                <p class="plaque-street">Mill St &amp; South William St</p>
               </div>
-              <div class="dispatch-actions">
-                <a class="btn btn-marigold" href="tel:+18455697116">Call 845-569-7116</a>
-                <a class="btn btn-rosa" href="https://www.google.com/maps/dir/?api=1&amp;destination=La+Amistad+Bakery,+74+Mill+St,+Newburgh,+NY+12550">Directions &nearr;</a>
-              </div>
+              <p class="placita-note">On November 21, 2026, this corner was officially named <strong>Placita La Amistad</strong> to honor the Martinez family&rsquo;s 28 years in Newburgh. Folklórico classes and community festivals take place nearby at <a href="https://laplacitany.org/">La Placita La Amistad</a>, 278 S William St.</p>
             </div>
           </div>
         </div>
       </section>
-
-      <section class="vitrina" id="pan" data-scene="pan" aria-labelledby="pan-title">
-        <div class="wrap vitrina-layout">
-          <aside class="vitrina-pillar" data-reveal>
-            <p class="eyebrow">Daily Bakery &amp; Market Index</p>
-            <h2 id="pan-title" class="display-h2">La Vitrina</h2>
-            <p class="monument-num" aria-hidden="true">28</p>
-            <p class="monument-sub">Years baking for Newburgh · 7 AM &ndash; 9 PM</p>
-            <p class="vitrina-note">Call <a href="tel:+18455697116">845-569-7116</a> for custom birthday, wedding, or tres leches sheet cakes and today&rsquo;s fresh loaves.</p>
-            <a class="btn btn-main" href="tel:+18455697116">Order a Custom Cake</a>
-          </aside>
-
-          <dl class="ledger" data-stagger-group>
-            <div class="ledger-row" data-reveal><span class="ledger-idx">01</span><dt>Pan dulce</dt><dd>Conchas, cuernos, orejas, and traditional Mexican sweet breads baked fresh every single morning.</dd></div>
-            <div class="ledger-row" data-reveal><span class="ledger-idx">02</span><dt>Semitas</dt><dd>Warm, lightly sweet regional loaves beloved by Mill Street morning regulars.</dd></div>
-            <div class="ledger-row" data-reveal><span class="ledger-idx">03</span><dt>Tres leches &amp; cakes</dt><dd>Whole tres leches, chocoflan, birthday, wedding, and custom sheet cakes ready to order.</dd></div>
-            <div class="ledger-row" data-reveal><span class="ledger-idx">04</span><dt>Chicharrón &amp; cheese</dt><dd>Fresh Mexican cheeses and crisp chicharrón stocked daily for your kitchen at home.</dd></div>
-            <div class="ledger-row" data-reveal><span class="ledger-idx">05</span><dt>Market shelves</dt><dd>Authentic Mexican groceries, dried chiles, spices, chorizos, and statues of Our Lady of Guadalupe.</dd></div>
-          </dl>
-        </div>
-      </section>
-
-      <canvas class="frieze strip" data-cell="76" aria-hidden="true"></canvas>
 
       <section class="cocina" id="cocina" data-scene="cocina" aria-labelledby="cocina-title">
         <div class="wrap cocina-layout">
@@ -203,24 +231,6 @@
             <img src="images/tacos.webp" width="900" height="750" loading="lazy" alt="Three tacos with onion, cilantro and lime, next to bowls of green and red salsa">
             <figcaption>Stand-in photo · Kitchen cooks Sat &amp; Sun only</figcaption>
           </figure>
-        </div>
-      </section>
-
-      <section class="placita" id="placita" data-scene="placita" aria-labelledby="placita-title">
-        <div class="wrap placita-stage">
-          <div class="plaque" data-reveal>
-            <canvas class="frieze" data-cell="64" data-frame aria-hidden="true"></canvas>
-            <p class="plaque-name" lang="es">Placita<br>La Amistad</p>
-            <p class="plaque-street">Mill St &amp; South William St</p>
-          </div>
-
-          <div class="placita-copy" data-reveal>
-            <p class="eyebrow eyebrow-light">Civic Landmark · Dedicated Nov 21, 2026</p>
-            <h2 id="placita-title" class="display-h2">The corner has a name now</h2>
-            <p>On November 21, 2026, the corner of Mill Street and South William Street was officially named <strong>Placita La Amistad</strong>, honoring the Martinez family and the bakery&rsquo;s 28 years in Newburgh.</p>
-            <p>Folklórico classes and community festivals happen right nearby at <a href="https://laplacitany.org/">La Placita La Amistad</a>, 278 S William St.</p>
-            <p class="aside">The ceramic border framing this plaque is your live tile from the top of the page. Paint a new glaze and the street sign updates too.</p>
-          </div>
         </div>
       </section>
 
@@ -252,22 +262,20 @@
       </section>
 
       <section class="visit" id="visit" data-scene="visit" aria-labelledby="visit-title">
-        <div class="wrap">
-          <div class="visit-grid" data-reveal>
-            <div class="visit-copy">
-              <p class="eyebrow">74 Mill St · Free Parking Lot</p>
-              <h2 id="visit-title" class="display-h2">Come by any day</h2>
-              <p class="hours">Open every day,<br>7:00 AM to 9:00 PM</p>
-              <p class="open-badge" id="open-badge">Open every day</p>
-              <address>74 Mill St<br>Newburgh, NY 12550</address>
-              <p class="visit-perks">Free Parking Lot · @laamistadbakery845 · Sat&ndash;Sun Kitchen</p>
-              <p class="visit-actions">
-                <a class="btn btn-main" href="https://www.google.com/maps/dir/?api=1&amp;destination=La+Amistad+Bakery,+74+Mill+St,+Newburgh,+NY+12550">Get directions &nearr;</a>
-                <a class="btn btn-rosa" href="tel:+18455697116">Call 845-569-7116</a>
-              </p>
-            </div>
-            <iframe class="map" title="Map to La Amistad Bakery" loading="lazy" src="https://www.google.com/maps?q=La+Amistad+Bakery,+74+Mill+St,+Newburgh,+NY&amp;hl=en&amp;output=embed"></iframe>
+        <div class="wrap visit-grid" data-reveal>
+          <div class="visit-copy">
+            <p class="eyebrow">74 Mill St · Free Parking Lot</p>
+            <h2 id="visit-title" class="display-h2">Come by any day</h2>
+            <p class="hours">Open every day,<br>7:00 AM to 9:00 PM</p>
+            <p class="open-badge" id="open-badge">Open every day</p>
+            <address>74 Mill St<br>Newburgh, NY 12550</address>
+            <p class="visit-perks">Free Parking Lot · @laamistadbakery845 · Sat&ndash;Sun Kitchen</p>
+            <p class="visit-actions">
+              <a class="btn btn-main" href="https://www.google.com/maps/dir/?api=1&amp;destination=La+Amistad+Bakery,+74+Mill+St,+Newburgh,+NY+12550">Get directions &nearr;</a>
+              <a class="btn btn-rosa" href="tel:+18455697116">Call 845-569-7116</a>
+            </p>
           </div>
+          <iframe class="map" title="Map to La Amistad Bakery" loading="lazy" src="https://www.google.com/maps?q=La+Amistad+Bakery,+74+Mill+St,+Newburgh,+NY&amp;hl=en&amp;output=embed"></iframe>
         </div>
       </section>
     </main>
@@ -276,8 +284,8 @@
       <div class="foot-inner">
         <nav class="foot-nav" aria-label="Footer">
           <a href="#pan">La Vitrina</a>
+          <a href="#taller">Tile Studio</a>
           <a href="#cocina">Weekend Kitchen</a>
-          <a href="#placita">The Placita</a>
           <a href="#visit">Hours &amp; Map</a>
         </nav>
         <p>La Amistad Bakery, 74 Mill St, Newburgh, NY 12550. Hours and reviews verified on Google, December 2026. Quotes are exact.</p>
@@ -291,8 +299,8 @@
     <a href="https://www.google.com/maps/dir/?api=1&amp;destination=La+Amistad+Bakery,+74+Mill+St,+Newburgh,+NY+12550">Directions</a>
   </nav>
 
-  <script src="js/scroll-choreography.js?v=20261227b" defer></script>
-  <script src="js/tile.js?v=20261227b" defer></script>
-  <script type="module" src="js/splat-talavera.js?v=20261227b"></script>
+  <script src="js/scroll-choreography.js?v=20261227c" defer></script>
+  <script src="js/tile.js?v=20261227c" defer></script>
+  <script type="module" src="js/splat-talavera.js?v=20261227c"></script>
 </body>
 </html>

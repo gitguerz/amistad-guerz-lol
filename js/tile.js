@@ -1,16 +1,16 @@
 // La Amistad Bakery — WCAG-Safe 8-Way Talavera Tile Studio + Interactive Weekend Poster
-// WCAG 2.3.1 & 2.3.3 QA Fix: Replaced rapid 170ms high-contrast tile-flipping with a
-// calm, velvety 900ms ceramic glaze crossfade (zero dark-grout flashing, max 1 wave / 1100ms).
+// Lives inside #taller (Cobalt Kiln Studio) right beside the live Placita La Amistad plaque.
+// Calm 900ms ceramic glaze crossfade (zero rapid tile-flipping, strictly < 1Hz).
 (() => {
-  const hero = document.querySelector('.hero');
+  const host = document.getElementById('taller') || document.querySelector('.taller');
   const wall = document.getElementById('wall');
   const tile = document.getElementById('tile');
   const hint = document.getElementById('hint');
-  if (!hero || !wall || !tile || !hint) return;
+  if (!host || !wall || !tile || !hint) return;
 
   const wctx = wall.getContext('2d');
   const tctx = tile.getContext('2d');
-  const say = hero.dataset;
+  const say = host.dataset;
   const reducedMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
   const isCalm = () => reducedMQ.matches || Boolean(window.amistadMotion && window.amistadMotion.isPaused());
 
@@ -104,9 +104,9 @@
   let wallNext = null;
   let waveStart = -1e9;
   let lastWaveAt = -1e9;
-  const WAVE_MIN_GAP_MS = 1100; // Strictly < 1Hz — well below WCAG 2.3.1 3Hz flash threshold
-  const CROSSFADE_MS = 900;     // Slow, calm ceramic glaze dissolve (zero rapid flipping)
-  const WAVE_SPEED = 280;       // Gentle outward drift in px/sec
+  const WAVE_MIN_GAP_MS = 1100;
+  const CROSSFADE_MS = 900;
+  const WAVE_SPEED = 280;
   const px = () => Math.max(16, Math.round(cell * dpr));
 
   function snapshot() {
@@ -144,11 +144,11 @@
     let moving = false;
     if (!wallNext) return false;
     const tb = tile.getBoundingClientRect();
-    const hb = hero.getBoundingClientRect();
+    const hb = host.getBoundingClientRect();
     const cx = tb.left - hb.left + tb.width / 2;
     const cy = tb.top - hb.top + tb.height / 2;
     wctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    wctx.fillStyle = '#0c1b44';
+    wctx.fillStyle = '#0b2159';
     wctx.fillRect(0, 0, W, H);
     const cols = Math.ceil(W / cell);
     const rows = Math.ceil(H / cell);
@@ -169,7 +169,6 @@
           wctx.drawImage(wallPrev, x + 1, y + 1, cell - 2, cell - 2);
           moving = true;
         } else {
-          // Smooth, calm ceramic glaze crossfade — zero squash/flip, zero dark-grout flashing
           const raw = Math.min(1, reach / (CROSSFADE_MS * (WAVE_SPEED / 1000)));
           const alpha = raw * raw * (3 - 2 * raw);
           wctx.globalAlpha = 1;
@@ -179,7 +178,7 @@
           wctx.globalAlpha = 1;
           moving = true;
         }
-        wctx.fillStyle = `rgba(12, 38, 105, ${jitter(i, j) * 0.14})`;
+        wctx.fillStyle = `rgba(11, 33, 89, ${jitter(i, j) * 0.14})`;
         wctx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
       }
     }
@@ -200,7 +199,7 @@
     if (brush) {
       const s = tile.width;
       const [bx, by] = brush;
-      for (const [r, c, lw] of [[0.036, '#ffffff', 7], [0.036, '#0c1b44', 3]]) {
+      for (const [r, c, lw] of [[0.036, '#ffffff', 7], [0.036, '#0b2159', 3]]) {
         tctx.strokeStyle = c;
         tctx.lineWidth = (lw * dpr) / 1.5;
         tctx.beginPath();
@@ -262,7 +261,6 @@
       wake();
       return;
     }
-    // Paint smoothly on the easel tile first; fire ONLY ONE calm crossfade across the wall at the end
     script = { strokes, i: 0, t0: performance.now() };
     wake();
   }
@@ -276,7 +274,7 @@
     brush = s.points[n - 1];
     repaint();
     if (k === 1) {
-      commit(false); // No mid-script wall waves — zero strobing!
+      commit(false);
       script.i++;
       script.t0 = t;
       if (script.i === script.strokes.length) {
@@ -373,7 +371,6 @@
     });
   }
 
-  // Interactive Weekend Kitchen Typographic Poster
   const dishBtns = Array.from(document.querySelectorAll('.dish-btn'));
   const dishNote = document.getElementById('dish-note');
   if (dishBtns.length && dishNote) {
@@ -400,7 +397,7 @@
 
   function size() {
     dpr = Math.min(2, window.devicePixelRatio || 1);
-    const b = hero.getBoundingClientRect();
+    const b = host.getBoundingClientRect();
     W = b.width;
     H = b.height;
     cell = W < 700 ? W / 5 : W / Math.max(6, Math.round(W / 104));
@@ -431,7 +428,7 @@
 
   clearTile();
   size();
-  window.addEventListener('resize', () => { if (hero.getBoundingClientRect().width !== W) size(); }, { passive: true });
+  window.addEventListener('resize', () => { if (host.getBoundingClientRect().width !== W) size(); }, { passive: true });
   document.fonts.ready.then(size);
-  paintForMe(true); // Render initial pattern cleanly without any page-load flashing!
+  paintForMe(true);
 })();

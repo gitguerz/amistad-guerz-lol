@@ -1,30 +1,28 @@
-/* La Amistad Bakery — Azulejo & Panadería Monumental (EN + ES)
-   RISD / Casa Luis Barragán × Puebla Talavera Exhibition Architecture.
+/* La Amistad Bakery — Editorial Sunlit Puebla & Casa Barragán Exhibition (EN + ES)
    Typography: Melodrama (Fontshare) + Satoshi (Fontshare) + Spline Sans Mono.
-   WCAG 2.2 AA/AAA: Calm 900ms ceramic glaze crossfade (zero rapid tile-flipping),
-   high-contrast Barragán Rosa / Cobalt / Limestone / Midnight Kiln surfaces,
-   open translucent bands for 3D Gaussian Splatter, zero backdrop-filter over WebGL. */
+   Zero boxed card-stack templates: magazine-cover sunlit limestone hero with
+   floating pigment-cloud 3D Gaussian Splatter, Barragán Rosa manifesto band,
+   dedicated Cobalt Kiln Talavera Studio + live Placita plaque side-by-side,
+   and Sun-Baked Terracotta Weekend Kitchen. Bulletproof 0px-overflow mobile header. */
 
 :root {
-  --kiln: #071026;
-  --kiln-open: rgba(7, 16, 38, 0.38);
-  --kiln-warm: rgba(18, 9, 26, 0.44);
-  --kiln-mid: rgba(7, 16, 38, 0.56);
-  --limestone: #f6efe2;
-  --limestone-soft: rgba(246, 239, 226, 0.92);
-  --paper: #fcf9f2;
-  --cobalt: #1640ad;
-  --cobalt-deep: #0c2669;
+  --limestone: #f7efe2;
+  --limestone-open: rgba(247, 239, 226, 0.78);
+  --paper: #fcf8f0;
+  --cobalt: #133899;
+  --cobalt-deep: #0b2159;
+  --cobalt-open: rgba(11, 33, 89, 0.74);
   --rosa: #b81459;
-  --rosa-bright: #ff4f9a;
-  --marigold: #f2a900;
-  --marigold-bright: #ffd35c;
+  --rosa-bright: #ff5ca2;
+  --terracotta: #b03614;
+  --terracotta-open: rgba(124, 34, 12, 0.76);
+  --marigold: #eab308;
+  --marigold-bright: #ffd966;
   --cactus: #146c43;
-  --terracotta: #c44116;
   --ink: #11182b;
-  --ink-soft: #414c66;
-  --rule-dark: rgba(12, 38, 105, 0.24);
-  --rule-light: rgba(252, 249, 242, 0.24);
+  --ink-soft: #434d66;
+  --rule-dark: rgba(11, 33, 89, 0.22);
+  --rule-light: rgba(252, 248, 240, 0.28);
 
   --display: 'Melodrama', Georgia, serif;
   --body: 'Satoshi', system-ui, -apple-system, sans-serif;
@@ -32,19 +30,25 @@
 
   --ease-glaze: cubic-bezier(0.22, 1, 0.36, 1);
   --reveal-dur: 640ms;
-  --container: min(1340px, 100% - clamp(1.25rem, 4.5vw, 4rem));
+  --container: min(1320px, 100% - clamp(1.25rem, 4.5vw, 4rem));
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; background: var(--kiln); }
+html {
+  scroll-behavior: smooth;
+  background: var(--limestone);
+  max-width: 100%;
+  overflow-x: clip;
+}
 
 body {
   margin: 0;
-  background: var(--kiln);
+  background: var(--limestone);
   color: var(--ink);
-  font: 400 1.03rem/1.6 var(--body);
+  font: 400 1.04rem/1.62 var(--body);
   -webkit-font-smoothing: antialiased;
+  max-width: 100%;
   overflow-x: clip;
 }
 
@@ -60,7 +64,7 @@ body {
   border: 0;
 }
 
-/* Full-Viewport High-Visibility 3D Talavera & Barragán Gaussian Splatter */
+/* Full-Viewport 3D Ceramic Pigment Gaussian Splatter */
 #splat-canvas {
   position: fixed;
   inset: 0;
@@ -68,12 +72,18 @@ body {
   height: 100%;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.94;
+  opacity: 0.90;
   transition: opacity 400ms ease;
 }
-body.motion-paused #splat-canvas { opacity: 0.36; }
+body.motion-paused #splat-canvas { opacity: 0.30; }
 
-.page-shell { position: relative; z-index: 1; }
+.page-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
 
 /* GPU Scroll Progress Hairline */
 .scroll-rail {
@@ -81,15 +91,15 @@ body.motion-paused #splat-canvas { opacity: 0.36; }
   top: 0;
   left: 0;
   right: 0;
-  height: 3.5px;
+  height: 3px;
   z-index: 75;
-  background: rgba(252, 249, 242, 0.16);
+  background: rgba(11, 33, 89, 0.14);
   pointer-events: none;
 }
 .scroll-rail__fill {
   height: 100%;
   width: 100%;
-  background: linear-gradient(90deg, var(--rosa-bright) 0%, var(--marigold) 42%, var(--cobalt) 76%, var(--cactus) 100%);
+  background: linear-gradient(90deg, var(--rosa) 0%, var(--marigold) 45%, var(--cobalt) 80%, var(--terracotta) 100%);
   transform-origin: 0 50%;
   transform: scaleX(0);
   will-change: transform;
@@ -103,7 +113,7 @@ a:hover { color: var(--rosa); }
 :focus-visible {
   outline: 3px solid var(--marigold);
   outline-offset: 3px;
-  box-shadow: 0 0 0 6px var(--kiln);
+  box-shadow: 0 0 0 6px var(--cobalt-deep);
 }
 main:focus { outline: none; box-shadow: none; }
 
@@ -122,108 +132,111 @@ main:focus { outline: none; box-shadow: none; }
 }
 .skip:focus { top: 0.75rem; }
 
-section[id] { scroll-margin-top: 86px; }
+section[id] { scroll-margin-top: 82px; }
 
 /* ---------- Concept Strip ---------- */
 .concept {
-  background: var(--kiln);
-  color: #dbe4f5;
-  border-bottom: 1px solid var(--rule-light);
-  padding: 0.45rem 1rem;
+  background: var(--cobalt-deep);
+  color: #e6ecf8;
+  padding: 0.42rem 1rem;
   text-align: center;
-  font: 500 0.73rem/1.4 var(--mono);
+  font: 500 0.72rem/1.4 var(--mono);
 }
 .concept p { margin: 0; }
 .concept a { color: var(--marigold-bright); font-weight: 700; }
 
-/* ---------- Solid GPU Sticky Header (Zero backdrop-filter over WebGL) ---------- */
+/* ---------- Bulletproof Solid GPU Sticky Header (Zero Horizontal Overflow on Mobile) ---------- */
 .top {
   position: sticky;
   top: 0;
   z-index: 50;
+  width: 100%;
+  max-width: 100%;
   background: var(--paper);
   color: var(--ink);
-  border-bottom: 2px solid var(--cobalt-deep);
-  box-shadow: 0 3px 0 var(--rosa);
+  border-bottom: 1.5px solid var(--cobalt-deep);
   transform: translateZ(0);
 }
 .top-inner {
   width: var(--container);
+  max-width: 100%;
   margin: 0 auto;
-  min-height: 68px;
+  min-height: 64px;
   display: flex;
   align-items: center;
-  gap: 0.7rem;
-  padding: 0.4rem 0;
+  gap: 0.65rem;
+  padding: 0.35rem 0;
 }
 
 .brand {
   margin-right: auto;
+  min-width: 0;
   display: inline-flex;
   align-items: center;
-  gap: 0.62rem;
+  gap: 0.52rem;
   text-decoration: none;
   color: var(--cobalt-deep);
-  white-space: nowrap;
 }
 .brand-arch {
-  width: 34px;
-  height: 38px;
+  width: 30px;
+  height: 34px;
+  flex-shrink: 0;
   border-radius: 999px 999px 2px 2px;
   display: inline-grid;
   place-items: center;
   background: var(--rosa);
   color: #fff;
-  border: 2px solid var(--cobalt-deep);
-  font: 700 0.98rem/1 var(--display);
+  font: 700 0.9rem/1 var(--display);
 }
 .brand-word {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  font: 700 clamp(1.26rem, 2.1vw, 1.56rem)/0.95 var(--display);
-  letter-spacing: -0.01em;
+  font: 700 clamp(1.12rem, 2vw, 1.48rem)/0.96 var(--display);
   color: var(--cobalt-deep);
+  white-space: nowrap;
 }
 .brand-word small {
-  font: 700 0.58rem/1.1 var(--mono);
+  font: 700 0.56rem/1.1 var(--mono);
   text-transform: uppercase;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.12em;
   color: var(--rosa);
-  margin-top: 3px;
+  margin-top: 2px;
 }
 
 .status-pill {
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  gap: 0.38rem;
-  padding: 0.34rem 0.65rem;
+  gap: 0.34rem;
+  padding: 0.32rem 0.6rem;
   background: #fff;
   border: 1.5px solid var(--cobalt-deep);
   border-radius: 999px;
-  font: 700 0.65rem/1 var(--mono);
+  font: 700 0.64rem/1 var(--mono);
   text-transform: uppercase;
   color: var(--ink);
   white-space: nowrap;
 }
 .status-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--ink-soft);
   flex-shrink: 0;
 }
-.status-pill[data-state="open"] .status-dot { background: #1a9b53; }
+.status-pill[data-state="open"] .status-dot { background: #19944e; }
 .status-pill[data-state="closed"] .status-dot { background: var(--terracotta); }
 
 .nav {
   display: flex;
   align-items: center;
-  gap: 1.1rem;
+  gap: 1.15rem;
 }
 .nav a {
-  padding: 0.45rem 0.1rem;
+  padding: 0.45rem 0.08rem;
   color: var(--ink);
-  font: 600 0.71rem/1 var(--mono);
+  font: 600 0.7rem/1 var(--mono);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   text-decoration: none;
@@ -232,35 +245,38 @@ section[id] { scroll-margin-top: 86px; }
 .nav a:hover, .nav a[aria-current="true"] {
   color: var(--rosa);
   text-decoration: underline;
-  text-underline-offset: 0.38em;
+  text-underline-offset: 0.36em;
 }
 
 .lang-link {
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 0.35rem 0.74rem;
+  padding: 0.32rem 0.68rem;
   border: 1.5px solid var(--cobalt-deep);
   background: var(--limestone);
   color: var(--cobalt-deep);
-  font: 700 0.69rem/1 var(--mono);
+  font: 700 0.68rem/1 var(--mono);
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
 }
 .lang-link:hover { background: var(--cobalt-deep); color: #fff; }
+.lang-short { display: none; }
 
 .chrome-btn {
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 0.38rem 0.72rem;
+  padding: 0.36rem 0.68rem;
   background: #fff;
   border: 1.5px solid var(--cobalt-deep);
   color: var(--ink);
-  font: 700 0.65rem/1 var(--mono);
+  font: 700 0.64rem/1 var(--mono);
   text-transform: uppercase;
   cursor: pointer;
   white-space: nowrap;
@@ -275,9 +291,10 @@ section[id] { scroll-margin-top: 86px; }
   justify-content: center;
   gap: 0.45rem;
   min-height: 46px;
-  padding: 0.55rem 1.15rem;
-  border: 2px solid var(--cobalt-deep);
-  background: #fff;
+  padding: 0.55rem 1.25rem;
+  border: 1.5px solid var(--cobalt-deep);
+  border-radius: 999px;
+  background: transparent;
   color: var(--cobalt-deep);
   font: 700 0.74rem/1 var(--mono);
   text-transform: uppercase;
@@ -285,7 +302,7 @@ section[id] { scroll-margin-top: 86px; }
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
-  transition: background 150ms ease, color 150ms ease, border-color 150ms ease, transform 120ms ease;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease, transform 120ms ease;
 }
 .btn:hover { background: var(--cobalt-deep); color: #fff; }
 .btn:active { transform: translateY(1px); }
@@ -300,30 +317,31 @@ section[id] { scroll-margin-top: 86px; }
   border-color: var(--rosa);
   color: #fff;
 }
-.btn-rosa:hover { background: var(--marigold); border-color: var(--ink); color: var(--ink); }
-.btn-marigold {
-  background: var(--marigold);
-  border-color: var(--ink);
-  color: var(--ink);
+.btn-rosa:hover { background: var(--cobalt-deep); border-color: var(--cobalt-deep); color: #fff; }
+.btn-light {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--cobalt-deep);
 }
-.btn-marigold:hover { background: var(--marigold-bright); color: var(--ink); }
+.btn-light:hover { background: var(--marigold); border-color: var(--marigold); color: var(--ink); }
 
 .menu-toggle {
   display: none;
+  flex-shrink: 0;
   min-height: 44px;
-  min-width: 44px;
-  padding: 0.4rem 0.75rem;
-  background: #fff;
+  padding: 0.36rem 0.68rem;
+  background: var(--cobalt-deep);
   border: 1.5px solid var(--cobalt-deep);
-  color: var(--cobalt-deep);
-  font: 700 0.7rem/1 var(--mono);
+  color: #fff;
+  font: 700 0.68rem/1 var(--mono);
   text-transform: uppercase;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .drawer {
   background: var(--paper);
-  border-top: 2px solid var(--cobalt-deep);
+  border-top: 1.5px solid var(--cobalt-deep);
   padding: 0.9rem clamp(1rem, 4vw, 2rem) 1.2rem;
 }
 .drawer-nav { display: grid; margin-bottom: 0.85rem; }
@@ -332,7 +350,7 @@ section[id] { scroll-margin-top: 86px; }
   align-items: center;
   min-height: 46px;
   border-bottom: 1px dashed var(--rule-dark);
-  font: 700 0.8rem/1 var(--mono);
+  font: 700 0.78rem/1 var(--mono);
   text-transform: uppercase;
   text-decoration: none;
   color: var(--ink);
@@ -340,135 +358,282 @@ section[id] { scroll-margin-top: 86px; }
 .drawer-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .drawer-actions > * { flex: 1 1 8.5rem; }
 
-/* ---------- ACT I: Monumental Edge-to-Edge Masthead + 3-Part Architectural Plinth ---------- */
-.hero {
+/* ---------- ACT I: Sunlit Editorial Magazine-Cover Hero (ZERO Boxed Cards!) ---------- */
+.cover {
+  position: relative;
+  background: var(--limestone-open);
+  padding: clamp(1.8rem, 4.5vw, 3.6rem) 0 clamp(2.8rem, 6vw, 4.8rem);
+}
+.wrap { width: var(--container); margin: 0 auto; }
+
+.cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.45rem 1.2rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--rule-dark);
+  font: 700 0.7rem/1.3 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--cobalt-deep);
+}
+.cover-meta span:last-child { color: var(--rosa); }
+
+.cover-grid {
+  margin-top: clamp(1.6rem, 3.8vw, 3rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: clamp(1.8rem, 4.5vw, 4.2rem);
+  align-items: end;
+}
+
+.cover-type h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(3.4rem, 9.6vw, 8.6rem);
+  line-height: 0.86;
+  letter-spacing: -0.025em;
+  color: var(--cobalt-deep);
+}
+.cover-type h1 .script-line {
+  display: block;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.52em;
+  line-height: 1.06;
+  color: var(--rosa);
+  margin-bottom: 0.14em;
+}
+.cover-lede {
+  margin: clamp(1.2rem, 2.8vw, 2rem) 0 1.65rem;
+  max-width: 44ch;
+  font-size: clamp(1.06rem, 1.4vw, 1.2rem);
+  line-height: 1.56;
+  color: var(--ink);
+}
+.cover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+.cover-footnote {
+  margin-top: 1.65rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--rule-dark);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.4rem;
+  font: 700 0.7rem/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+.cover-footnote strong { color: var(--cobalt-deep); }
+
+/* Unboxed Sculptural Oven-Arch Photograph */
+.cover-arch {
+  margin: 0;
+  position: relative;
+}
+.cover-arch img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 999px 999px 0 0;
+  box-shadow: 0 32px 64px rgba(11, 33, 89, 0.22);
+}
+.cover-arch figcaption {
+  margin-top: 0.65rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font: 600 0.68rem/1.3 var(--mono);
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ---------- Barragán Rosa Manifesto Architectural Band ---------- */
+.manifesto {
+  background: var(--rosa);
+  color: #fff;
+  padding: clamp(2.2rem, 5vw, 3.8rem) 0;
+}
+.manifesto-inner {
+  width: var(--container);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(1.2rem, 3.6vw, 3.4rem);
+  align-items: baseline;
+}
+.manifesto-yr {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(3.4rem, 7vw, 6.2rem);
+  line-height: 0.84;
+  color: var(--marigold-bright);
+}
+.manifesto p {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(1.45rem, 3vw, 2.45rem);
+  line-height: 1.18;
+  max-width: 34ch;
+}
+
+/* ---------- Editorial Reveals ---------- */
+.js-choreo [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  clip-path: inset(0 0 8% 0);
+  transition:
+    opacity var(--reveal-dur) var(--ease-glaze),
+    transform var(--reveal-dur) var(--ease-glaze),
+    clip-path var(--reveal-dur) var(--ease-glaze);
+  transition-delay: var(--stagger, 0ms);
+}
+.js-choreo [data-reveal].is-visible,
+body.motion-paused [data-reveal] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0% 0);
+}
+body.motion-paused [data-reveal] { transition: none !important; }
+
+/* ---------- ACT II: La Vitrina — Airy Editorial Bakery Index ---------- */
+.vitrina {
+  background: var(--limestone-open);
+  color: var(--ink);
+  padding: clamp(3.6rem, 7vw, 6rem) 0;
+}
+.eyebrow {
+  margin: 0 0 0.45rem;
+  font: 700 0.7rem/1.2 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--rosa);
+}
+.eyebrow-light { color: var(--marigold-bright); }
+.display-h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.vitrina-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 2rem;
+  margin-bottom: 2.2rem;
+}
+.vitrina-head p {
+  margin: 0;
+  max-width: 38ch;
+  color: var(--ink-soft);
+}
+
+.ledger {
+  margin: 0;
+  border-top: 2px solid var(--cobalt-deep);
+}
+.ledger-row {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 0.65rem 1.6rem;
+  align-items: baseline;
+  padding: clamp(1.3rem, 2.7vw, 2rem) 0.5rem;
+  border-bottom: 1px solid var(--rule-dark);
+  transition: background 180ms ease, padding-left 180ms ease;
+}
+.ledger-row:hover {
+  background: rgba(184, 20, 89, 0.06);
+  padding-left: 1rem;
+}
+.ledger-idx {
+  font: 700 0.78rem/1 var(--mono);
+  color: var(--rosa);
+}
+.ledger-row dt {
+  font: 700 clamp(1.55rem, 2.8vw, 2.25rem)/1 var(--display);
+  color: var(--cobalt-deep);
+}
+.ledger-row dd {
+  margin: 0;
+  font-size: 0.99rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- ACT III: Dedicated Puebla Cobalt Kiln — Talavera Studio + Live Placita Monument ---------- */
+.taller {
   position: relative;
   overflow: hidden;
-  background: var(--kiln-open);
-  border-bottom: 3px solid var(--marigold);
+  background: var(--cobalt-open);
+  color: var(--paper);
+  padding: clamp(4rem, 8vw, 6.8rem) 0;
 }
 #wall {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.24;
+  opacity: 0.22;
   pointer-events: none;
 }
-
-.hero-stage {
+.taller-inner {
   position: relative;
   z-index: 2;
   width: var(--container);
   margin: 0 auto;
-  padding: clamp(1.5rem, 3.8vw, 3rem) 0 clamp(2.4rem, 5vw, 4rem);
 }
-
-.masthead-bar {
+.taller-head {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem 1.2rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1.5px solid rgba(255, 211, 92, 0.45);
-  font: 700 0.72rem/1.3 var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--marigold-bright);
+  align-items: flex-end;
+  gap: 1rem 2rem;
+  margin-bottom: clamp(2rem, 4vw, 3.2rem);
 }
-.masthead-title {
-  margin: 0.22em 0 0.18em;
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: clamp(3.3rem, 10.6vw, 9.2rem);
-  line-height: 0.86;
-  letter-spacing: -0.025em;
-  color: #fff;
-  text-shadow: 0 12px 42px rgba(0, 0, 0, 0.45);
-}
-.masthead-title em {
-  font-style: italic;
-  font-weight: 500;
-  color: var(--marigold-bright);
-}
+.taller-head h2 { color: #fff; }
+.taller-head p { margin: 0; max-width: 44ch; color: #e2eafb; }
 
-/* Asymmetric 3-Column Museum Plinth (Oven Arch Photo + Ceramic Easel + Dispatch Ticket) */
-.plinth {
-  margin-top: clamp(1.4rem, 3vw, 2.2rem);
+.taller-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.04fr) minmax(0, 0.88fr);
-  gap: clamp(1.1rem, 2.4vw, 2rem);
-  align-items: stretch;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: clamp(1.8rem, 4.4vw, 4rem);
+  align-items: center;
 }
 
-.arch-portal {
-  margin: 0;
-  position: relative;
-  background: var(--paper);
-  padding: 0.65rem 0.65rem 0.8rem;
-  border: 2px solid var(--marigold);
-  border-radius: 999px 999px 0 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.46);
-}
-.arch-portal img {
-  width: 100%;
-  flex: 1 1 auto;
-  min-height: 290px;
-  object-fit: cover;
-  border-radius: 999px 999px 0 0;
-}
-.arch-portal figcaption {
-  padding-top: 0.65rem;
-  display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
-  font: 700 0.66rem/1.3 var(--mono);
-  text-transform: uppercase;
-  color: var(--cobalt-deep);
-}
-.arch-pill {
-  position: absolute;
-  top: 1.25rem;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--rosa);
-  color: #fff;
-  padding: 0.34rem 0.78rem;
-  border: 1.5px solid #fff;
-  font: 700 0.62rem/1 var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  white-space: nowrap;
-}
-
-/* Ceramic Tile Pedestal */
 .easel {
   background: var(--paper);
   color: var(--ink);
-  border: 2.5px solid var(--cobalt-deep);
-  padding: 1.15rem 1.2rem 1.25rem;
-  box-shadow: 0 28px 58px rgba(0, 0, 0, 0.5);
+  padding: 1.35rem 1.35rem 1.45rem;
+  box-shadow: 0 32px 64px rgba(0, 0, 0, 0.45);
   display: grid;
   justify-items: center;
-  align-content: space-between;
-  gap: 0.72rem;
+  gap: 0.8rem;
 }
 .easel-top {
   width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  border-bottom: 1.5px solid var(--rule-dark);
+  border-bottom: 1px solid var(--rule-dark);
   padding-bottom: 0.48rem;
 }
 .easel-tag {
   font: 700 0.68rem/1 var(--mono);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   color: var(--cobalt-deep);
 }
 .easel-sym {
@@ -485,15 +650,13 @@ section[id] { scroll-margin-top: 86px; }
   text-align: center;
 }
 #tile {
-  width: min(100%, 232px);
+  width: min(100%, 248px);
   aspect-ratio: 1;
-  border: 3px solid var(--cobalt-deep);
+  border: 2.5px solid var(--cobalt-deep);
   background: #fcfaf4;
   touch-action: none;
   cursor: crosshair;
-  box-shadow: 0 10px 24px rgba(12, 38, 105, 0.22);
 }
-
 .glazes {
   margin: 0;
   padding: 0;
@@ -508,8 +671,8 @@ section[id] { scroll-margin-top: 86px; }
   align-items: center;
   gap: 0.3rem;
   min-height: 38px;
-  padding: 0.2rem 0.52rem;
-  border: 1.5px solid var(--rule-dark);
+  padding: 0.2rem 0.54rem;
+  border: 1px solid var(--rule-dark);
   background: #fff;
   font: 700 0.64rem/1 var(--mono);
   text-transform: uppercase;
@@ -539,300 +702,20 @@ section[id] { scroll-margin-top: 86px; }
 .glazes label[data-g="brick"]  .dot { background: #cc4418; }
 .glazes label[data-g="white"]  .dot { background: #fcfaf4; }
 
-.tools {
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.tools .btn { flex: 1 1 7.5rem; min-height: 44px; padding: 0.45rem 0.75rem; font-size: 0.69rem; }
+.tools { width: 100%; display: flex; flex-wrap: wrap; gap: 0.55rem; }
+.tools .btn { flex: 1 1 7.5rem; min-height: 44px; padding: 0.45rem 0.8rem; font-size: 0.69rem; }
 
-/* Right Dispatch Ticket */
-.dispatch-card {
-  background: rgba(7, 16, 38, 0.80);
-  color: var(--paper);
-  border: 2px solid rgba(255, 211, 92, 0.62);
-  padding: 1.35rem 1.35rem 1.4rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.1rem;
-  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.46);
-}
-.dispatch-kicker {
-  margin: 0;
-  font: 700 0.68rem/1.3 var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--rosa-bright);
-}
-.lede {
-  margin: 0;
-  font-size: 1.02rem;
-  line-height: 1.56;
-  color: #edf1fa;
-}
-.dispatch-stats {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.65rem;
-  padding: 0.85rem 0;
-  border-top: 1px dashed var(--rule-light);
-  border-bottom: 1px dashed var(--rule-light);
-}
-.dispatch-stats div { display: flex; flex-direction: column; gap: 0.16rem; }
-.dispatch-stats strong {
-  font: 700 1.45rem/1 var(--display);
-  color: var(--marigold-bright);
-}
-.dispatch-stats span {
-  font: 600 0.64rem/1.25 var(--mono);
-  text-transform: uppercase;
-  color: #d6e0f5;
-}
-.dispatch-actions { display: grid; gap: 0.55rem; }
-.dispatch-actions .btn { width: 100%; }
-
-/* ---------- Editorial Reveals ---------- */
-.js-choreo [data-reveal] {
-  opacity: 0;
-  transform: translate3d(0, 18px, 0);
-  clip-path: inset(0 0 8% 0);
-  transition:
-    opacity var(--reveal-dur) var(--ease-glaze),
-    transform var(--reveal-dur) var(--ease-glaze),
-    clip-path var(--reveal-dur) var(--ease-glaze);
-  transition-delay: var(--stagger, 0ms);
-}
-.js-choreo [data-reveal].is-visible,
-body.motion-paused [data-reveal] {
-  opacity: 1;
-  transform: none;
-  clip-path: inset(0 0 0% 0);
-}
-body.motion-paused [data-reveal] { transition: none !important; }
-
-/* ---------- ACT II: La Vitrina — Sticky Monograph Pillar + Architectural Index Ledger ---------- */
-.vitrina {
-  background: var(--limestone-soft);
-  color: var(--ink);
-  padding: clamp(3.6rem, 7vw, 6rem) 0;
-  border-bottom: 2px solid var(--cobalt-deep);
-}
-.wrap { width: var(--container); margin: 0 auto; }
-
-.eyebrow {
-  margin: 0 0 0.4rem;
-  font: 700 0.72rem/1.2 var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--rosa);
-}
-.eyebrow-light { color: var(--marigold-bright); }
-.display-h2 {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: clamp(2.4rem, 5vw, 4.3rem);
-  line-height: 0.94;
-  letter-spacing: -0.02em;
-  margin: 0;
-}
-
-.vitrina-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.68fr) minmax(0, 1.32fr);
-  gap: clamp(2rem, 5vw, 4.8rem);
-  align-items: start;
-}
-.vitrina-pillar {
-  position: sticky;
-  top: 96px;
-}
-.monument-num {
-  margin: 0.15em 0 0.08em;
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: clamp(5rem, 11vw, 8.8rem);
-  line-height: 0.82;
-  color: var(--rosa);
-}
-.monument-sub {
-  font: 700 0.74rem/1.4 var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--cobalt-deep);
-  margin-bottom: 1.25rem;
-}
-.vitrina-note {
-  padding: 1rem 1.15rem;
-  background: var(--paper);
-  border-left: 4px solid var(--cobalt-deep);
-  font-size: 0.95rem;
-  color: var(--ink-soft);
-  margin-bottom: 1.25rem;
-}
-
-.ledger {
-  margin: 0;
-  border-top: 2.5px solid var(--cobalt-deep);
-}
-.ledger-row {
-  display: grid;
-  grid-template-columns: 3.4rem minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 0.75rem 1.5rem;
-  align-items: baseline;
-  padding: clamp(1.25rem, 2.6vw, 1.9rem) 0.65rem;
-  border-bottom: 1.5px solid var(--rule-dark);
-  transition: background 180ms ease, padding-left 180ms ease;
-}
-.ledger-row:hover {
-  background: rgba(184, 20, 89, 0.07);
-  padding-left: 1.15rem;
-}
-.ledger-idx {
-  font: 700 0.8rem/1 var(--mono);
-  color: var(--rosa);
-}
-.ledger-row dt {
-  font: 700 clamp(1.45rem, 2.6vw, 2.05rem)/1.02 var(--display);
-  color: var(--cobalt-deep);
-}
-.ledger-row dd {
-  margin: 0;
-  font-size: 0.98rem;
-  color: var(--ink-soft);
-}
-
-/* Live Ceramic Frieze Divider */
-.frieze.strip {
-  display: block;
-  width: 100%;
-  height: 76px;
-  border-bottom: 2px solid var(--marigold);
-}
-
-/* ---------- ACT III: Fin de Semana — Open-Splatter Interactive Typographic Menu Poster ---------- */
-.cocina {
-  background: var(--kiln-warm);
-  color: var(--paper);
-  padding: clamp(3.8rem, 7.5vw, 6.2rem) 0;
-  border-bottom: 3px solid var(--rosa-bright);
-}
-.cocina-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
-  gap: clamp(2rem, 4.8vw, 4.4rem);
-  align-items: center;
-}
-.cocina-head h2 { color: #fff; margin-bottom: 1.4rem; }
-
-.dish-poster {
-  list-style: none;
-  margin: 0 0 1.6rem;
-  padding: 0;
-  border-top: 1.5px solid var(--rule-light);
-}
-.dish-poster li {
-  border-bottom: 1.5px solid var(--rule-light);
-}
-.dish-btn {
-  width: 100%;
-  background: transparent;
-  border: 0;
-  color: #fff;
-  padding: 0.82rem 0.4rem;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  text-align: left;
-  cursor: pointer;
-  transition: color 180ms ease, padding-left 180ms ease;
-}
-.dish-btn:hover,
-.dish-btn[aria-pressed="true"] {
-  color: var(--marigold-bright);
-  padding-left: 0.9rem;
-}
-.dish-name {
-  font: 700 clamp(1.75rem, 3.8vw, 3.1rem)/1 var(--display);
-  letter-spacing: -0.015em;
-}
-.dish-tag {
-  font: 700 0.7rem/1 var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--rosa-bright);
-  white-space: nowrap;
-}
-.dish-note {
-  min-height: 2.8em;
-  padding: 0.8rem 1rem;
-  background: rgba(7, 16, 38, 0.76);
-  border-left: 4px solid var(--marigold);
-  font: 500 0.96rem/1.5 var(--body);
-  color: #f3f6fc;
-  margin: 0 0 1.4rem;
-}
-
-.cocina-quote {
-  margin: 0;
-  padding-left: 1rem;
-  border-left: 3px solid var(--rosa-bright);
-}
-.cocina-quote p { margin: 0 0 0.3rem; font-size: 1.08rem; color: #fff; }
-.cocina-quote footer {
-  font: 600 0.72rem/1.2 var(--mono);
-  text-transform: uppercase;
-  color: var(--marigold-bright);
-}
-
-.plate-arch {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  border: 2.5px solid var(--marigold);
-  border-radius: 999px 999px 0 0;
-  padding: 0.75rem 0.75rem 0.85rem;
-  box-shadow: 0 28px 56px rgba(0, 0, 0, 0.5);
-}
-.plate-arch img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: 999px 999px 0 0;
-}
-.plate-arch figcaption {
-  padding-top: 0.65rem;
-  text-align: center;
-  font: 700 0.68rem/1.35 var(--mono);
-  text-transform: uppercase;
-  color: var(--cobalt-deep);
-}
-
-/* ---------- ACT IV: La Esquina — Floating Civic Monument Over Open Splatter Courtyard ---------- */
-.placita {
-  background: var(--kiln-open);
-  color: var(--paper);
-  padding: clamp(4rem, 8vw, 6.6rem) 0;
-  border-bottom: 3px solid var(--marigold);
-}
-.placita-stage {
-  display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-  gap: clamp(2rem, 4.8vw, 4.4rem);
-  align-items: center;
-}
+/* Live Civic Street-Corner Plaque Right Beside the Painter */
+.placita-col { display: grid; gap: 1.5rem; }
 .plaque {
   position: relative;
-  min-height: 320px;
+  min-height: 290px;
   display: grid;
   place-content: center;
   text-align: center;
-  padding: 4.5rem 4rem;
+  padding: 4.2rem 3.8rem;
   background: var(--paper);
-  border: 3px solid var(--marigold);
-  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 32px 64px rgba(0, 0, 0, 0.45);
 }
 .plaque canvas.frieze {
   position: absolute;
@@ -845,106 +728,179 @@ body.motion-paused [data-reveal] { transition: none !important; }
   position: relative;
   z-index: 1;
   margin: 0 0 0.45rem;
-  font: 700 clamp(2.25rem, 4.4vw, 3.45rem)/0.92 var(--display);
+  font: 700 clamp(2.15rem, 4.2vw, 3.35rem)/0.92 var(--display);
   color: var(--cobalt-deep);
 }
 .plaque-street {
   position: relative;
   z-index: 1;
   margin: 0;
-  font: 700 0.74rem/1.3 var(--mono);
+  font: 700 0.72rem/1.3 var(--mono);
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--rosa);
 }
-
-.placita-copy {
-  background: rgba(7, 16, 38, 0.80);
-  border: 2px solid rgba(255, 211, 92, 0.52);
-  padding: clamp(1.6rem, 3.4vw, 2.5rem);
+.placita-note {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #edf2fc;
 }
-.placita-copy h2 { color: #fff; margin-bottom: 1rem; }
-.placita-copy p { color: #e8eefb; }
-.placita-copy a { color: var(--marigold-bright); font-weight: 700; }
-.placita-copy .aside {
-  margin-top: 1.15rem;
-  margin-bottom: 0;
-  padding: 0.85rem 1rem;
-  background: rgba(184, 20, 89, 0.24);
-  border-left: 4px solid var(--rosa-bright);
-  font: 600 0.82rem/1.45 var(--mono);
+.placita-note a { color: var(--marigold-bright); font-weight: 700; }
+
+/* ---------- ACT IV: Sun-Baked Terracotta Weekend Kitchen ---------- */
+.cocina {
+  background: var(--terracotta-open);
+  color: var(--paper);
+  padding: clamp(3.8rem, 7.5vw, 6.2rem) 0;
+}
+.cocina-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 4.8vw, 4.4rem);
+  align-items: center;
+}
+.cocina-head h2 { color: #fff; margin-bottom: 1.35rem; }
+
+.dish-poster {
+  list-style: none;
+  margin: 0 0 1.4rem;
+  padding: 0;
+  border-top: 1px solid var(--rule-light);
+}
+.dish-poster li { border-bottom: 1px solid var(--rule-light); }
+.dish-btn {
+  width: 100%;
+  background: transparent;
+  border: 0;
   color: #fff;
+  padding: 0.78rem 0.25rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  cursor: pointer;
+  transition: color 180ms ease, padding-left 180ms ease;
+}
+.dish-btn:hover,
+.dish-btn[aria-pressed="true"] {
+  color: var(--marigold-bright);
+  padding-left: 0.8rem;
+}
+.dish-name {
+  font: 700 clamp(1.75rem, 3.8vw, 3.1rem)/1 var(--display);
+  letter-spacing: -0.015em;
+}
+.dish-tag {
+  font: 700 0.68rem/1 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--marigold-bright);
+  white-space: nowrap;
+}
+.dish-note {
+  min-height: 2.8em;
+  padding: 0.75rem 1rem;
+  background: rgba(17, 24, 43, 0.42);
+  border-left: 3px solid var(--marigold-bright);
+  font: 500 0.96rem/1.5 var(--body);
+  color: #fff;
+  margin: 0 0 1.4rem;
+}
+.cocina-quote {
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 3px solid #fff;
+}
+.cocina-quote p { margin: 0 0 0.25rem; font-size: 1.08rem; color: #fff; }
+.cocina-quote footer {
+  font: 600 0.7rem/1.2 var(--mono);
+  text-transform: uppercase;
+  color: var(--marigold-bright);
 }
 
-/* ---------- ACT V: Monumental Broadsheet Pull-Quote + Courtyard Visit & Live Map ---------- */
+.plate-arch { margin: 0; }
+.plate-arch img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 999px 999px 0 0;
+  box-shadow: 0 28px 56px rgba(0, 0, 0, 0.36);
+}
+.plate-arch figcaption {
+  padding-top: 0.65rem;
+  text-align: center;
+  font: 600 0.68rem/1.35 var(--mono);
+  text-transform: uppercase;
+  color: var(--marigold-bright);
+}
+
+/* ---------- ACT V: Sunlit Voices Broadsheet & Courtyard Visit/Map ---------- */
 .voices {
-  background: var(--limestone-soft);
+  background: var(--limestone-open);
   color: var(--ink);
   padding: clamp(3.6rem, 7vw, 5.6rem) 0;
-  border-bottom: 2px solid var(--cobalt-deep);
+  border-bottom: 1px solid var(--rule-dark);
 }
 .voices-top {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 1rem 2rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 2.5px solid var(--cobalt-deep);
+  gap: 0.8rem 2rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 2px solid var(--cobalt-deep);
   margin-bottom: clamp(1.8rem, 3.6vw, 2.8rem);
 }
 .rate {
   margin: 0;
-  font: 700 0.8rem/1.4 var(--mono);
+  font: 700 0.78rem/1.4 var(--mono);
   text-transform: uppercase;
   color: var(--rosa);
 }
-
 .hero-quote {
   margin: 0 0 2.2rem;
   padding-bottom: 2rem;
-  border-bottom: 1.5px solid var(--rule-dark);
+  border-bottom: 1px solid var(--rule-dark);
 }
 .hero-quote p {
   margin: 0 0 0.8rem;
   font-family: var(--display);
   font-weight: 600;
-  font-size: clamp(2rem, 4.4vw, 3.55rem);
+  font-size: clamp(2rem, 4.4vw, 3.6rem);
   line-height: 1.06;
   color: var(--cobalt-deep);
   max-width: 24ch;
 }
 .hero-quote footer {
-  font: 700 0.76rem/1.2 var(--mono);
+  font: 700 0.74rem/1.2 var(--mono);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--rosa);
 }
-
 .margin-quotes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.4rem, 3vw, 2.6rem);
+  gap: clamp(1.4rem, 3vw, 2.8rem);
 }
 .margin-quotes blockquote {
   margin: 0;
-  padding: 1.25rem 1.4rem;
-  background: var(--paper);
-  border-left: 4px solid var(--cobalt-deep);
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--cobalt-deep);
 }
 .margin-quotes blockquote:nth-child(2) { border-left-color: var(--rosa); }
-.margin-quotes p { margin: 0 0 0.7rem; font-size: 1.08rem; color: var(--ink); }
+.margin-quotes p { margin: 0 0 0.65rem; font-size: 1.1rem; color: var(--ink); }
 .margin-quotes footer {
   font: 700 0.72rem/1.2 var(--mono);
   text-transform: uppercase;
   color: var(--cobalt-deep);
 }
-
 .review-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.7rem 1.8rem;
-  margin: 1.6rem 0 0;
+  margin: 1.8rem 0 0;
 }
 .review-links a {
   display: inline-flex;
@@ -956,57 +912,59 @@ body.motion-paused [data-reveal] { transition: none !important; }
 }
 
 .visit {
-  background: var(--kiln-mid);
-  padding: clamp(3.2rem, 6.5vw, 5.2rem) 0;
+  background: var(--paper);
+  padding: clamp(3.4rem, 6.8vw, 5.4rem) 0;
 }
 .visit-grid {
-  background: var(--paper);
-  border: 2.5px solid var(--marigold);
   display: grid;
-  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
-  box-shadow: 0 28px 58px rgba(0, 0, 0, 0.45);
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: clamp(1.8rem, 4vw, 3.6rem);
+  align-items: stretch;
 }
-.visit-copy {
-  padding: clamp(1.6rem, 3.6vw, 2.7rem);
-  border-right: 2px solid var(--rule-dark);
-}
-.visit-copy h2 { color: var(--cobalt-deep); margin-bottom: 0.75rem; }
+.visit-copy { display: flex; flex-direction: column; justify-content: center; }
+.visit-copy h2 { color: var(--cobalt-deep); margin-bottom: 0.85rem; }
 .hours {
-  font: 700 1.28rem/1.32 var(--body);
+  font: 700 1.32rem/1.3 var(--body);
   color: var(--ink);
   margin: 0 0 0.65rem;
 }
 .open-badge {
-  display: inline-block;
-  margin: 0 0 1.05rem;
-  padding: 0.36rem 0.74rem;
+  align-self: flex-start;
+  margin: 0 0 1.1rem;
+  padding: 0.34rem 0.75rem;
+  border-radius: 999px;
   background: var(--limestone);
   border: 1.5px solid var(--cobalt-deep);
-  font: 700 0.74rem/1 var(--mono);
+  font: 700 0.72rem/1 var(--mono);
   text-transform: uppercase;
   color: var(--cobalt-deep);
 }
 .visit-copy address {
   font-style: normal;
   font: 700 1.1rem/1.45 var(--body);
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.55rem;
 }
 .visit-perks {
   font: 700 0.74rem/1.5 var(--mono);
   text-transform: uppercase;
   color: var(--rosa);
-  margin-bottom: 1.35rem;
+  margin-bottom: 1.4rem;
 }
-.visit-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 0; }
-.map { width: 100%; height: 100%; min-height: 360px; border: 0; display: block; }
+.visit-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 0; }
+.map {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  border: 1.5px solid var(--cobalt-deep);
+  display: block;
+}
 
 /* ---------- Footer & Mobile Action Bar ---------- */
 .foot {
-  background: var(--kiln);
+  background: var(--cobalt-deep);
   color: #dbe4f5;
-  border-top: 2px solid var(--rosa-bright);
-  padding: 1.6rem 0;
-  font: 500 0.74rem/1.6 var(--mono);
+  padding: 1.8rem 0;
+  font: 500 0.73rem/1.6 var(--mono);
 }
 .foot-inner { width: var(--container); margin: 0 auto; display: grid; gap: 0.65rem; }
 .foot-nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; }
@@ -1017,30 +975,33 @@ body.motion-paused [data-reveal] { transition: none !important; }
 
 .action-bar { display: none; }
 
-/* ---------- Responsive ---------- */
-@media (max-width: 1120px) {
+/* ---------- Responsive (Guaranteed 0px Horizontal Overflow Down to 320px) ---------- */
+@media (max-width: 1080px) {
   .nav,
   .top .motion-desktop { display: none; }
   .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
-  .plinth { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .dispatch-card { grid-column: 1 / -1; }
-  .vitrina-layout,
+  .cover-grid,
+  .taller-grid,
   .cocina-layout,
-  .placita-stage,
   .visit-grid { grid-template-columns: minmax(0, 1fr); }
-  .vitrina-pillar { position: static; }
-  .visit-copy { border-right: 0; border-bottom: 2px solid var(--rule-dark); }
+  .cover-arch { max-width: 480px; }
 }
 
 @media (max-width: 720px) {
   :root { --reveal-dur: 420ms; }
   body { padding-bottom: 62px; }
-  .top-inner { min-height: 60px; gap: 0.4rem; }
+  .top-inner { min-height: 58px; gap: 0.36rem; }
   .top .btn-header-call { display: none; }
-  .status-pill { font-size: 0.61rem; padding: 0.28rem 0.48rem; }
-  .plinth { grid-template-columns: minmax(0, 1fr); }
-  .arch-portal img { min-height: 220px; max-height: 280px; }
-  .ledger-row { grid-template-columns: 2.5rem minmax(0, 1fr); }
+  .brand-word small { display: none; }
+  .brand-arch { width: 26px; height: 30px; font-size: 0.8rem; }
+  .brand-word { font-size: 1.08rem; }
+  .status-pill { font-size: 0.58rem; padding: 0.26rem 0.44rem; gap: 0.26rem; }
+  .lang-link { padding: 0.26rem 0.48rem; font-size: 0.64rem; min-height: 40px; }
+  .lang-full { display: none; }
+  .lang-short { display: inline; }
+  .menu-toggle { padding: 0.28rem 0.54rem; font-size: 0.64rem; min-height: 40px; }
+  .manifesto-inner { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+  .ledger-row { grid-template-columns: 2.4rem minmax(0, 1fr); }
   .ledger-row dd { grid-column: 2; }
   .margin-quotes { grid-template-columns: minmax(0, 1fr); }
   .action-bar {
