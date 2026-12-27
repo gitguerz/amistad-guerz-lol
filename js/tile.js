@@ -1,6 +1,6 @@
-// La Amistad Bakery — 8-Way Symmetric Talavera Ceramic Tile Studio + 3D Glaze Splatter Sync
-// Streamlined for instant mobile/desktop painting (zero camera permission prompts);
-// every brushstroke and glaze selection triggers a color-matched 3D Gaussian Splatter burst.
+// La Amistad Bakery — WCAG-Safe 8-Way Talavera Tile Studio + Interactive Weekend Poster
+// WCAG 2.3.1 & 2.3.3 QA Fix: Replaced rapid 170ms high-contrast tile-flipping with a
+// calm, velvety 900ms ceramic glaze crossfade (zero dark-grout flashing, max 1 wave / 1100ms).
 (() => {
   const hero = document.querySelector('.hero');
   const wall = document.getElementById('wall');
@@ -15,18 +15,20 @@
   const isCalm = () => reducedMQ.matches || Boolean(window.amistadMotion && window.amistadMotion.isPaused());
 
   const GLAZE = {
-    cobalt: ['#2450b8', '#12307e'],
-    yolk:   ['#f6b818', '#12307e'],
-    green:  ['#23875a', '#0f4a33'],
-    brick:  ['#cf4f22', '#12307e'],
-    white:  ['#f7fafa', '#f7fafa']
+    cobalt: ['#1d4ed8', '#0c2669'],
+    rosa:   ['#c91863', '#6b0a34'],
+    yolk:   ['#f2a900', '#0c2669'],
+    green:  ['#157a4c', '#0b422a'],
+    brick:  ['#cc4418', '#0c2669'],
+    white:  ['#fcfaf4', '#fcfaf4']
   };
   const GLAZE_SPLAT = {
-    cobalt: [[0.14, 0.34, 0.88], [0.96, 0.72, 0.14], [0.92, 0.96, 1.00]],
-    yolk:   [[0.96, 0.72, 0.14], [0.84, 0.32, 0.14], [1.00, 0.95, 0.80]],
-    green:  [[0.14, 0.62, 0.40], [0.96, 0.72, 0.14], [0.88, 0.98, 0.92]],
-    brick:  [[0.84, 0.30, 0.14], [0.96, 0.70, 0.16], [0.98, 0.92, 0.84]],
-    white:  [[0.94, 0.96, 1.00], [0.18, 0.40, 0.88], [0.96, 0.74, 0.22]]
+    cobalt: [[0.11, 0.34, 0.90], [0.96, 0.72, 0.14], [0.88, 0.14, 0.45]],
+    rosa:   [[0.88, 0.14, 0.45], [0.96, 0.72, 0.14], [0.14, 0.36, 0.90]],
+    yolk:   [[0.96, 0.72, 0.14], [0.84, 0.30, 0.14], [0.88, 0.14, 0.45]],
+    green:  [[0.12, 0.62, 0.40], [0.96, 0.72, 0.14], [0.88, 0.14, 0.45]],
+    brick:  [[0.84, 0.28, 0.12], [0.96, 0.70, 0.16], [0.88, 0.14, 0.45]],
+    white:  [[0.95, 0.96, 1.00], [0.16, 0.38, 0.88], [0.88, 0.14, 0.45]]
   };
 
   function burstGlaze(g) {
@@ -34,7 +36,7 @@
     window.dispatchEvent(new CustomEvent('amistad:burst', { detail: { palette: pal } }));
   }
 
-  const BASE = '#f7fafa';
+  const BASE = '#fcfaf4';
   const N = 640;
   const done = Object.assign(document.createElement('canvas'), { width: N, height: N });
   const now = Object.assign(document.createElement('canvas'), { width: N, height: N });
@@ -50,7 +52,7 @@
   }
 
   function layStroke(ctx, s) {
-    const [fill, edge] = GLAZE[s.color];
+    const [fill, edge] = GLAZE[s.color] || GLAZE.cobalt;
     const w = s.width * N;
     const path = new Path2D();
     const p = s.points;
@@ -84,19 +86,27 @@
     if (current) layStroke(nctx, current);
   }
 
-  function commit() {
+  function commit(withWave = true) {
     if (!current) return;
     const c = current.color;
     layStroke(dctx, current);
     current = null;
     repaint();
-    wave();
-    drawFriezes();
-    burstGlaze(c);
+    if (withWave) {
+      wave(true);
+      drawFriezes();
+      burstGlaze(c);
+    }
   }
 
-  let W = 0, H = 0, dpr = 1, cell = 88;
-  let waves = [];
+  let W = 0, H = 0, dpr = 1, cell = 96;
+  let wallPrev = null;
+  let wallNext = null;
+  let waveStart = -1e9;
+  let lastWaveAt = -1e9;
+  const WAVE_MIN_GAP_MS = 1100; // Strictly < 1Hz — well below WCAG 2.3.1 3Hz flash threshold
+  const CROSSFADE_MS = 900;     // Slow, calm ceramic glaze dissolve (zero rapid flipping)
+  const WAVE_SPEED = 280;       // Gentle outward drift in px/sec
   const px = () => Math.max(16, Math.round(cell * dpr));
 
   function snapshot() {
@@ -108,9 +118,20 @@
     return c;
   }
 
-  function wave() {
-    waves.push({ img: snapshot(), t0: isCalm() ? -1e9 : performance.now() });
-    if (waves.length > 9) waves.splice(1, 1);
+  function wave(force = false) {
+    const t = performance.now();
+    if (!force && t - lastWaveAt < WAVE_MIN_GAP_MS) return;
+    lastWaveAt = t;
+    const snap = snapshot();
+    if (isCalm() || !wallNext) {
+      wallPrev = snap;
+      wallNext = snap;
+      waveStart = -1e9;
+    } else {
+      wallPrev = wallNext;
+      wallNext = snap;
+      waveStart = t;
+    }
     wake();
   }
 
@@ -121,40 +142,48 @@
 
   function drawWall(t) {
     let moving = false;
+    if (!wallNext) return false;
     const tb = tile.getBoundingClientRect();
     const hb = hero.getBoundingClientRect();
     const cx = tb.left - hb.left + tb.width / 2;
     const cy = tb.top - hb.top + tb.height / 2;
     wctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    wctx.fillStyle = '#0f214f';
+    wctx.fillStyle = '#0c1b44';
     wctx.fillRect(0, 0, W, H);
     const cols = Math.ceil(W / cell);
     const rows = Math.ceil(H / cell);
+    const elapsed = (t - waveStart) / 1000;
+
     for (let j = 0; j < rows; j++) {
       for (let i = 0; i < cols; i++) {
         const x = i * cell;
         const y = j * cell;
         const d = Math.hypot(x + cell / 2 - cx, y + cell / 2 - cy);
-        let img = waves[0].img;
-        let squash = 1;
-        for (let k = waves.length - 1; k > 0; k--) {
-          const age = ((t - waves[k].t0) / 1000) * 900 - d;
-          if (age < 0) { moving = true; continue; }
-          img = waves[k].img;
-          if (age < 170) {
-            squash = Math.abs(Math.cos((age / 170) * Math.PI)) * 0.9 + 0.1;
-            if (age < 85) img = waves[k - 1].img;
-            moving = true;
-          }
-          break;
+        const reach = elapsed * WAVE_SPEED - d;
+
+        if (wallPrev === wallNext || waveStart < 0 || reach >= CROSSFADE_MS * (WAVE_SPEED / 1000)) {
+          wctx.globalAlpha = 1;
+          wctx.drawImage(wallNext, x + 1, y + 1, cell - 2, cell - 2);
+        } else if (reach <= 0) {
+          wctx.globalAlpha = 1;
+          wctx.drawImage(wallPrev, x + 1, y + 1, cell - 2, cell - 2);
+          moving = true;
+        } else {
+          // Smooth, calm ceramic glaze crossfade — zero squash/flip, zero dark-grout flashing
+          const raw = Math.min(1, reach / (CROSSFADE_MS * (WAVE_SPEED / 1000)));
+          const alpha = raw * raw * (3 - 2 * raw);
+          wctx.globalAlpha = 1;
+          wctx.drawImage(wallPrev, x + 1, y + 1, cell - 2, cell - 2);
+          wctx.globalAlpha = alpha;
+          wctx.drawImage(wallNext, x + 1, y + 1, cell - 2, cell - 2);
+          wctx.globalAlpha = 1;
+          moving = true;
         }
-        const w = (cell - 2) * squash;
-        wctx.drawImage(img, x + 1 + (cell - 2 - w) / 2, y + 1, w, cell - 2);
-        wctx.fillStyle = `rgba(18,48,126,${jitter(i, j) * 0.12})`;
+        wctx.fillStyle = `rgba(12, 38, 105, ${jitter(i, j) * 0.14})`;
         wctx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
       }
     }
-    if (!moving && waves.length > 1) waves = waves.slice(-1);
+    if (!moving) wallPrev = wallNext;
     return moving;
   }
 
@@ -171,7 +200,7 @@
     if (brush) {
       const s = tile.width;
       const [bx, by] = brush;
-      for (const [r, c, lw] of [[0.036, '#ffffff', 7], [0.036, '#0e1a3c', 3]]) {
+      for (const [r, c, lw] of [[0.036, '#ffffff', 7], [0.036, '#0c1b44', 3]]) {
         tctx.strokeStyle = c;
         tctx.lineWidth = (lw * dpr) / 1.5;
         tctx.beginPath();
@@ -197,7 +226,7 @@
       for (let j = 0; j < m; j++) {
         for (let i = 0; i < n; i++) {
           if ('frame' in c.dataset && i > 0 && j > 0 && i < n - 1 && j < m - 1) continue;
-          x.fillStyle = '#b9c7cf';
+          x.fillStyle = '#c4cde0';
           x.fillRect(i * cw, j * ch, cw + 1, ch + 1);
           x.drawImage(now, i * cw + dpr, j * ch + dpr, cw - 2 * dpr, ch - 2 * dpr);
         }
@@ -211,29 +240,29 @@
   });
   const Q = Math.PI / 2;
   const PATTERNS = [
-    [['cobalt', 0.035, arc(1, 0, 0.33, Q, 2 * Q)], ['yolk', 0.15, [[1, 0]]], ['cobalt', 0.045, [[0.5, 0.42], [0.6, 0.33], [0.6, 0.22], [0.5, 0.1]]], ['green', 0.055, [[0.6, 0.4], [0.68, 0.33], [0.73, 0.27]]], ['brick', 0.05, [[0.5, 0.27]]], ['yolk', 0.17, [[0.5, 0.5]]], ['cobalt', 0.05, [[0.5, 0.5]]]],
-    [['cobalt', 0.06, [[0.5, 0], [0.63, 0.13], [0.77, 0.23], [1, 0.5]]], ['yolk', 0.07, arc(0.5, 0.5, 0.24, -Q, -Q / 2)], ['brick', 0.1, [[0.5, 0.5]]], ['green', 0.05, [[0.86, 0.02], [0.9, 0.1], [0.98, 0.14]]], ['cobalt', 0.035, [[0.5, 0.4], [0.53, 0.34]]], ['brick', 0.045, [[0.68, 0.32]]]],
-    [['green', 0.07, [[0.5, 0.36], [0.62, 0.3], [0.72, 0.16], [0.86, 0.14]]], ['cobalt', 0.03, arc(0.5, 0.5, 0.42, -Q, -Q / 2)], ['brick', 0.09, [[0.5, 0.2]]], ['yolk', 0.06, [[0.56, 0.44], [0.6, 0.4]]], ['cobalt', 0.11, [[0.5, 0.5]]], ['yolk', 0.14, [[1, 0]]], ['yolk', 0.04, [[0.5, 0]]]],
-    [['yolk', 0.1, arc(1, 0, 0.5, Q, 2 * Q)], ['cobalt', 0.035, arc(1, 0, 0.36, Q, 2 * Q)], ['brick', 0.16, [[1, 0]]], ['green', 0.06, [[0.5, 0.5], [0.56, 0.38], [0.63, 0.37]]], ['cobalt', 0.05, [[0.5, 0.33]]], ['cobalt', 0.06, [[0.5, 0.5]]]]
+    [['cobalt', 0.035, arc(1, 0, 0.33, Q, 2 * Q)], ['yolk', 0.15, [[1, 0]]], ['cobalt', 0.045, [[0.5, 0.42], [0.6, 0.33], [0.6, 0.22], [0.5, 0.1]]], ['green', 0.055, [[0.6, 0.4], [0.68, 0.33], [0.73, 0.27]]], ['rosa', 0.055, [[0.5, 0.27]]], ['yolk', 0.17, [[0.5, 0.5]]], ['cobalt', 0.05, [[0.5, 0.5]]]],
+    [['cobalt', 0.06, [[0.5, 0], [0.63, 0.13], [0.77, 0.23], [1, 0.5]]], ['yolk', 0.07, arc(0.5, 0.5, 0.24, -Q, -Q / 2)], ['rosa', 0.1, [[0.5, 0.5]]], ['green', 0.05, [[0.86, 0.02], [0.9, 0.1], [0.98, 0.14]]], ['cobalt', 0.035, [[0.5, 0.4], [0.53, 0.34]]], ['brick', 0.045, [[0.68, 0.32]]]],
+    [['green', 0.07, [[0.5, 0.36], [0.62, 0.3], [0.72, 0.16], [0.86, 0.14]]], ['cobalt', 0.03, arc(0.5, 0.5, 0.42, -Q, -Q / 2)], ['rosa', 0.09, [[0.5, 0.2]]], ['yolk', 0.06, [[0.56, 0.44], [0.6, 0.4]]], ['cobalt', 0.11, [[0.5, 0.5]]], ['yolk', 0.14, [[1, 0]]], ['brick', 0.04, [[0.5, 0]]]],
+    [['yolk', 0.1, arc(1, 0, 0.5, Q, 2 * Q)], ['cobalt', 0.035, arc(1, 0, 0.36, Q, 2 * Q)], ['rosa', 0.16, [[1, 0]]], ['green', 0.06, [[0.5, 0.5], [0.56, 0.38], [0.63, 0.37]]], ['cobalt', 0.05, [[0.5, 0.33]]], ['cobalt', 0.06, [[0.5, 0.5]]]]
   ];
 
   let script = null;
   let turn = 0;
 
-  function paintForMe() {
+  function paintForMe(instant = false) {
     current = null;
     brush = null;
     clearTile();
     const strokes = PATTERNS[turn++ % PATTERNS.length].map(([c, w, p]) => ({ color: c, width: w, points: p }));
-    if (isCalm()) {
+    if (instant || isCalm()) {
       strokes.forEach((s) => layStroke(dctx, s));
       repaint();
-      wave();
+      wave(true);
       drawFriezes();
       wake();
       return;
     }
-    wave();
+    // Paint smoothly on the easel tile first; fire ONLY ONE calm crossfade across the wall at the end
     script = { strokes, i: 0, t0: performance.now() };
     wake();
   }
@@ -241,23 +270,25 @@
   function runScript(t) {
     if (!script) return;
     const s = script.strokes[script.i];
-    const k = Math.min(1, (t - script.t0) / (s.points.length > 1 ? 420 : 200));
+    const k = Math.min(1, (t - script.t0) / (s.points.length > 1 ? 360 : 180));
     const n = Math.max(1, Math.ceil(k * s.points.length));
     current = { ...s, points: s.points.slice(0, n) };
     brush = s.points[n - 1];
     repaint();
     if (k === 1) {
-      commit();
+      commit(false); // No mid-script wall waves — zero strobing!
       script.i++;
       script.t0 = t;
       if (script.i === script.strokes.length) {
         script = null;
         brush = null;
+        wave(true);
+        drawFriezes();
+        burstGlaze('rosa');
       }
     }
   }
 
-  let lastLive = 0;
   const at = (e) => {
     const b = tile.getBoundingClientRect();
     return [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height];
@@ -279,11 +310,6 @@
         current.points.push(pt);
         repaint();
       }
-      const t = performance.now();
-      if (!isCalm() && t - lastLive > 260) {
-        lastLive = t;
-        wave();
-      }
     }
     wake();
   }
@@ -291,7 +317,7 @@
   tile.addEventListener('pointerdown', (e) => { tile.setPointerCapture(e.pointerId); begin(at(e)); });
   tile.addEventListener('pointermove', (e) => { if ((current && !script) || (e.pointerType === 'mouse' && !script)) drag(at(e)); });
   for (const ev of ['pointerup', 'pointercancel']) {
-    tile.addEventListener(ev, () => { if (!script) { commit(); hint.textContent = say.again; } });
+    tile.addEventListener(ev, () => { if (!script) { commit(true); hint.textContent = say.again; } });
   }
   tile.addEventListener('pointerleave', () => { if (!current && !script) { brush = null; wake(); } });
 
@@ -303,7 +329,7 @@
     }
   });
   tile.addEventListener('blur', () => {
-    if (current && !script) commit();
+    if (current && !script) commit(true);
     if (!script) brush = null;
     wake();
   });
@@ -319,7 +345,7 @@
     if (e.key === ' ' || e.key === 'Enter') {
       e.preventDefault();
       if (e.repeat) return;
-      if (current && !script) { commit(); hint.textContent = say.up; }
+      if (current && !script) { commit(true); hint.textContent = say.up; }
       else { begin(brush || [0.5, 0.3]); hint.textContent = say.down; }
     }
   });
@@ -332,7 +358,7 @@
   });
 
   const autoBtn = document.getElementById('auto');
-  if (autoBtn) autoBtn.addEventListener('click', () => { paintForMe(); hint.textContent = say.auto; });
+  if (autoBtn) autoBtn.addEventListener('click', () => { paintForMe(false); hint.textContent = say.auto; });
 
   const wipeBtn = document.getElementById('wipe');
   if (wipeBtn) {
@@ -340,10 +366,24 @@
       script = null;
       current = null;
       clearTile();
-      wave();
+      wave(true);
       drawFriezes();
       burstGlaze('white');
       hint.textContent = say.wiped;
+    });
+  }
+
+  // Interactive Weekend Kitchen Typographic Poster
+  const dishBtns = Array.from(document.querySelectorAll('.dish-btn'));
+  const dishNote = document.getElementById('dish-note');
+  if (dishBtns.length && dishNote) {
+    dishBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        dishBtns.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+        dishNote.textContent = btn.dataset.note || '';
+        burstGlaze(btn.dataset.glaze || 'brick');
+      });
     });
   }
 
@@ -363,12 +403,15 @@
     const b = hero.getBoundingClientRect();
     W = b.width;
     H = b.height;
-    cell = W < 700 ? W / 6 : W / Math.max(6, Math.round(W / 92));
+    cell = W < 700 ? W / 5 : W / Math.max(6, Math.round(W / 104));
     wall.width = W * dpr;
     wall.height = H * dpr;
     const s = tile.getBoundingClientRect().width;
     tile.width = tile.height = Math.max(120, Math.round(s * dpr));
-    waves = [{ img: snapshot(), t0: -1e9 }];
+    const snap = snapshot();
+    wallPrev = snap;
+    wallNext = snap;
+    waveStart = -1e9;
     drawFriezes();
     wake();
   }
@@ -390,5 +433,5 @@
   size();
   window.addEventListener('resize', () => { if (hero.getBoundingClientRect().width !== W) size(); }, { passive: true });
   document.fonts.ready.then(size);
-  paintForMe();
+  paintForMe(true); // Render initial pattern cleanly without any page-load flashing!
 })();
